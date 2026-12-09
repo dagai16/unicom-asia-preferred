@@ -1,0 +1,36 @@
+{
+  "updated": "2026-12-09 12:01 CST",
+  "total": 23,
+  "sources": {
+    "MJZ": {
+      "fetched": 12,
+      "new": 12,
+      "alive": 1
+    },
+    "Mia": {
+      "fetched": 0,
+      "new": 0,
+      "alive": 0
+    },
+    "LZ": {
+      "fetched": 2,
+      "new": 2,
+      "alive": 2
+    },
+    "vvHan": {
+      "fetched": 10,
+      "new": 10,
+      "alive": 10
+    },
+    "WeTest": {
+      "fetched": 5,
+      "new": 5,
+      "alive": 5
+    },
+    "CFYes": {
+      "fetched": 5,
+      "new": 5,
+      "alive": 5
+    }
+  }
+}
