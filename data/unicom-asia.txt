@@ -1,4 +1,4 @@
-# Unicom Asia preferred, updated 2026-12-09 12:12 CST, 23 endpoints
+# Unicom Asia preferred, updated 2026-12-09 12:17 CST, 23 endpoints
 92.113.124.137:8443#LZ JP [优选高速 76.33ms]
 161.118.223.30:8443#LZ SG [优选高速 135.58ms]
 104.17.141.92:443#vvHan vvHan优选 | 联通 | 152.52ms/21.45MB/s | 104.17.141.92
