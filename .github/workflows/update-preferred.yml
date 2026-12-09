@@ -1,0 +1,35 @@
+name: Update Unicom Asia preferred IPs
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "nextkit-monitor/scripts/**"
+      - ".github/workflows/update-preferred.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-preferred
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch, filter and liveness-check sources
+        run: python nextkit-monitor/scripts/update_preferred.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/unicom-asia.txt data/unicom-asia-report.json
+          git diff --cached --quiet || git commit -m "chore: update unicom-asia preferred IPs"
+          git push
