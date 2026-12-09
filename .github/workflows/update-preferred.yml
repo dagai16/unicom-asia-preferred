@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch, filter and liveness-check sources
-        run: python nextkit-monitor/scripts-restore/scripts/update_preferred.py
+        run: python nextkit-monitor/scripts-restore/scripts/scripts-clean/scripts/update_preferred.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
