@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Aggregate Unicom/Asia preferred-IP sources, liveness-check, write one txt.
+"""Aggregate preferred-IP sources, liveness-check, write one txt.
 
 Runs in GitHub Actions. The runner is NOT on China Unicom, so TCP checks here
 only filter out dead endpoints; they do not rank latency for Unicom users.
-Original source order is preserved for that reason.
 """
 import json
 import re
@@ -15,7 +14,6 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 SOURCES = [
-    # name, url, keep rule: "asia" = Asia-labelled lines, "unicom" = Unicom-labelled lines
     ("MJZ", "https://cf.junzhen.qzz.io/best_ips.txt", "all"),
     ("Mia", "https://bestcf.tools12345.com/xinyitang3/ipv4.txt", "all"),
     ("LZ", "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/ubest_ips.txt", "all"),
@@ -24,7 +22,6 @@ SOURCES = [
     ("CFYes", "https://bestcf.tools12345.com/cfyes/ipv4.txt", "all"),
 ]
 
-ASIA = ("HK", "JP", "KR", "SG", "TW", "MY", "CN", "香港", "日本", "韩国", "新加坡", "台湾", "马来")
 PROMO_IPS = {"162.159.198.1", "162.159.197.1"}
 LINE_RE = re.compile(r"^(\d{1,3}(?:\.\d{1,3}){3})(?::(\d{1,5}))?(?:#(.*))?$")
 
@@ -42,7 +39,6 @@ def parse(text, rule):
         ip, port, label = m.group(1), int(m.group(2) or 443), (m.group(3) or "").strip()
         if ip in PROMO_IPS or not (1 <= port <= 65535):
             continue
-        # No operator/region restriction: keep everything, fastest wins.
         rows.append((ip, port, label))
     return rows
 
@@ -75,21 +71,36 @@ def main():
             for ip, port, label in ok:
                 m = re.search(r"(\d+(?:\.\d+)?)\s*ms", label)
                 ms = float(m.group(1)) if m else float("inf")
-                tag = f"{name}-{ms:g}ms" if ms != float("inf") else name
-                kept.append((ms, len(kept), f"{ip}:{port}#{tag}"))
+                sm = re.search(r"(\d+(?:\.\d+)?)\s*MB/s", label)
+                speed = float(sm.group(1)) if sm else 0.0
+                if not speed:  # MJZ-style "13M" label, treat as Mbps
+                    mm = re.search(r"(\d+(?:\.\d+)?)M\]", label)
+                    speed = float(mm.group(1)) / 8 if mm else 0.0
+                # Known low-bandwidth nodes are traps: low latency, video stalls.
+                if sm and speed < 2:
+                    continue
+                tag = name
+                if ms != float("inf"):
+                    tag += f"-{ms:g}ms"
+                if speed:
+                    tag += f"-{speed:g}MBps"
+                kept.append((ms, speed, len(kept), f"{ip}:{port}#{tag}"))
             report[name] = {"fetched": len(rows), "new": len(fresh), "alive": len(ok)}
-        except Exception as e:  # one dead source must not kill the run
+        except Exception as e:
             report[name] = {"error": type(e).__name__}
 
     if len(kept) < 5:
         print(f"Only {len(kept)} endpoints survived; keeping previous file.", file=sys.stderr)
         return 1
 
-    # Sort by source-reported Unicom latency where available (entries without
-    # a reported ms value keep their original order at the end).
-    kept.sort(key=lambda x: (x[0], x[1]))
-    kept = kept[:80]  # cap so v2rayNG real-connection testing stays quick
-    lines = [line for _, _, line in kept]
+    # Score balances both: throughput (capped) minus latency penalty.
+    def score(x):
+        ms, speed = x[0], x[1]
+        return min(speed, 30) - (ms if ms != float("inf") else 300) / 20
+    scored = sorted([x for x in kept if x[1] > 0], key=score, reverse=True)
+    unknown = sorted([x for x in kept if x[1] == 0], key=lambda x: (x[0], x[2]))
+    kept = (scored + unknown[:20])[:50]
+    lines = [line for _, _, _, line in kept]
 
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M CST")
     OUT.parent.mkdir(parents=True, exist_ok=True)
