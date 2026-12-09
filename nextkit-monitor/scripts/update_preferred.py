@@ -76,7 +76,9 @@ def main():
                 flags = list(ex.map(alive, fresh))
             ok = [row for row, f in zip(fresh, flags) if f]
             for ip, port, label in ok:
-                kept.append(f"{ip}:{port}#{name} {label}".rstrip())
+                m = re.search(r"(\d+(?:\.\d+)?)\s*ms", label)
+                ms = float(m.group(1)) if m else float("inf")
+                kept.append((ms, len(kept), f"{ip}:{port}#{name} {label}".rstrip()))
             report[name] = {"fetched": len(rows), "new": len(fresh), "alive": len(ok)}
         except Exception as e:  # one dead source must not kill the run
             report[name] = {"error": type(e).__name__}
@@ -85,10 +87,15 @@ def main():
         print(f"Only {len(kept)} endpoints survived; keeping previous file.", file=sys.stderr)
         return 1
 
+    # Sort by source-reported Unicom latency where available (entries without
+    # a reported ms value keep their original order at the end).
+    kept.sort(key=lambda x: (x[0], x[1]))
+    lines = [line for _, _, line in kept]
+
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M CST")
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(f"# Unicom Asia preferred, updated {now}, {len(kept)} endpoints\n"
-                   + "\n".join(kept) + "\n", encoding="utf-8")
+    OUT.write_text(f"# Unicom Asia preferred, updated {now}, {len(lines)} endpoints\n"
+                   + "\n".join(lines) + "\n", encoding="utf-8")
     REPORT.write_text(json.dumps({"updated": now, "total": len(kept), "sources": report},
                                  ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Wrote {len(kept)} endpoints to {OUT}")
