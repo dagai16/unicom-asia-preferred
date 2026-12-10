@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-10 03:15 CST",
-  "total": 44,
+  "updated": "2026-12-10 16:28 CST",
+  "total": 36,
   "sources": {
     "MJZ": {
       "fetched": 12,
@@ -8,14 +8,14 @@
       "alive": 1
     },
     "Mia": {
-      "fetched": 22,
-      "new": 22,
-      "alive": 22
+      "fetched": 24,
+      "new": 24,
+      "alive": 24
     },
     "LZ": {
-      "fetched": 8,
-      "new": 8,
-      "alive": 8
+      "fetched": 2,
+      "new": 2,
+      "alive": 2
     },
     "vvHan": {
       "fetched": 30,
