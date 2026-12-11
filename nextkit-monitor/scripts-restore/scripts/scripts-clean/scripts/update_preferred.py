@@ -84,6 +84,8 @@ def parse(text, rule):
         if not m:
             continue
         ip, port, label = m.group(1), int(m.group(2) or 443), (m.group(3) or "").strip()
+        if "bestcf.tools12345.com" in label or "分享免费优选网" in label:
+            continue
         if ip in PROMO_IPS or not (1 <= port <= 65535):
             continue
         rows.append((ip, port, label))
