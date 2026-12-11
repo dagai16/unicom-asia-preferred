@@ -68,7 +68,7 @@ def region_of(label):
             return cc
     for name, cc in CN_REGION.items():
         if name in label:
-            return cc
+            return "HK" if cc == "CN" else cc
     return "??"
 LINE_RE = re.compile(r"^(\d{1,3}(?:\.\d{1,3}){3})(?::(\d{1,5}))?(?:#(.*))?$")
 
@@ -130,7 +130,10 @@ def main():
                 # Known low-bandwidth nodes are traps: low latency, video stalls.
                 if sm and speed < 2:
                     continue
-                tag = f"{region_fixed or region_of(label)}-{name}"
+                region = region_fixed or region_of(label)
+                if region == "??":
+                    continue
+                tag = f"{region}-{name}"
                 if ms != float("inf"):
                     tag += f"-{ms:g}ms"
                 if speed:
