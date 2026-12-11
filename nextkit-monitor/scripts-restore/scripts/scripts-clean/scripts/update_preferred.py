@@ -59,18 +59,17 @@ def region_of(label):
     """Region from the source's own label; '??' when the source gives none.
     IP-geolocation is deliberately NOT used: Cloudflare anycast IPs are
     registered in the US even when they route to an Asian colo."""
-          label = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", label)
-      m = REGION_RE.search(label)
-      if m:
-          return "HK" if m.group(1) == "CN" else m.group(1)
+    label = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", label)
+    m = REGION_RE.search(label)
+    if m:
+        return "HK" if m.group(1) == "CN" else m.group(1)
+    for code, cc in COLO.items():
         if code in label:
             return cc
     for name, cc in CN_REGION.items():
         if name in label:
             return cc
-    return "??"
-
-LINE_RE = re.compile(r"^(\d{1,3}(?:\.\d{1,3}){3})(?::(\d{1,5}))?(?:#(.*))?$")
+    return "??"LINE_RE = re.compile(r"^(\d{1,3}(?:\.\d{1,3}){3})(?::(\d{1,5}))?(?:#(.*))?$")
 
 OUT = Path("data/unicom-asia.txt")
 REPORT = Path("data/unicom-asia-report.json")
