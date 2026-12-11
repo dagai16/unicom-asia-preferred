@@ -21,3 +21,5 @@ jobs:
           git add data/
           git diff --cached --quiet || git commit -m "update preferred list"
           git push
+      - name: Purge jsDelivr cache
+        run: curl -s "https://purge.jsdelivr.net/gh/dagai16/unicom-asia-preferred@main/data/unicom-asia.txt"
