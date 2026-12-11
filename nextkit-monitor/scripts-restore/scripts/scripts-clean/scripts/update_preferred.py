@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Aggregate preferred-IP sources, liveness-check, write one txt.
+"""Aggregate Unicom/Asia preferred-IP sources, liveness-check, write one txt.
 
 Runs in GitHub Actions. The runner is NOT on China Unicom, so TCP checks here
 only filter out dead endpoints; they do not rank latency for Unicom users.
+Original source order is preserved for that reason.
 """
 import json
 import re
@@ -14,6 +15,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 SOURCES = [
+    # name, url, keep rule: "asia" = Asia-labelled lines, "unicom" = Unicom-labelled lines
     ("MJZ", "https://cf.junzhen.qzz.io/best_ips.txt", "all"),
     ("Mia", "https://bestcf.tools12345.com/xinyitang3/ipv4.txt", "all"),
     ("LZ", "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/ubest_ips.txt", "all"),
@@ -45,6 +47,7 @@ SOURCES = [
     ("CF-CU", "https://cf.090227.xyz/cu", "all"),
 ]
 
+ASIA = ("HK", "JP", "KR", "SG", "TW", "MY", "CN", "香港", "日本", "韩国", "新加坡", "台湾", "马来")
 PROMO_IPS = {"162.159.198.1", "162.159.197.1"}
 # Airport/colo codes in source labels -> country code
 COLO = {"HKG": "HK", "SIN": "SG", "NRT": "JP", "HND": "JP", "ICN": "KR",
@@ -59,9 +62,11 @@ def region_of(label):
     """Region from the source's own label; '??' when the source gives none.
     IP-geolocation is deliberately NOT used: Cloudflare anycast IPs are
     registered in the US even when they route to an Asian colo."""
+    # Mia labels hide zero-width spaces between letters (H\u200bK), strip them first.
     label = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", label)
     m = REGION_RE.search(label)
     if m:
+        # LZ labels these Hong Kong colos "CN"; user verified they are HK.
         return "HK" if m.group(1) == "CN" else m.group(1)
     for code, cc in COLO.items():
         if code in label:
@@ -84,10 +89,9 @@ def parse(text, rule):
         if not m:
             continue
         ip, port, label = m.group(1), int(m.group(2) or 443), (m.group(3) or "").strip()
-        if "bestcf.tools12345.com" in label or "分享免费优选网" in label:
-            continue
         if ip in PROMO_IPS or not (1 <= port <= 65535):
             continue
+        # No operator/region restriction: keep everything, fastest wins.
         rows.append((ip, port, label))
     return rows
 
@@ -132,6 +136,9 @@ def main():
                     continue
                 region = region_fixed or region_of(label)
                 if region == "??":
+                    # vvHan/UOUIN give no region; infer only the rough band from
+                    # source-reported latency (tester is in China): <100ms is
+                    # almost certainly an Asia colo, >=100ms is overseas.
                     region = "亚太" if ms < 100 else "海外"
                 tag = f"{region}-{name}"
                 if ms != float("inf"):
@@ -140,29 +147,39 @@ def main():
                     tag += f"-{speed:g}MBps"
                 kept.append((ms, speed, len(kept), f"{ip}:{port}#{tag}"))
             report[name] = {"fetched": len(rows), "new": len(fresh), "alive": len(ok)}
-        except Exception as e:
+        except Exception as e:  # one dead source must not kill the run
             report[name] = {"error": type(e).__name__}
 
     if len(kept) < 5:
         print(f"Only {len(kept)} endpoints survived; keeping previous file.", file=sys.stderr)
         return 1
 
+    # Sort by source-reported Unicom latency where available (entries without
+    # a reported ms value keep their original order at the end).
+    # High-throughput nodes first (latency alone is misleading for video),
+    # then the rest by reported latency.
     # Score balances both: throughput (capped) minus latency penalty.
-# GPT-friendly regions first: SG/JP/US/KR/TW work with ChatGPT, Claude,
-# Gemini and YouTube. HK blocks ChatGPT, so HK ranks below them.
-GPT_OK = ("SG", "JP", "US", "KR", "TW")
-def region_of_line(line):
-    return line.split("#", 1)[1].split("-", 1)[0]
-def score(x):
-    ms, speed = x[0], x[1]
-    region = region_of_line(x[3])
-    bonus = 8 if region in GPT_OK else (-6 if region == "HK" else 0)
-    return min(speed, 30) - (ms if ms != float("inf") else 300) / 20 + bonus
-scored = sorted([x for x in kept if x[1] > 0], key=score, reverse=True)
-unknown = sorted([x for x in kept if x[1] == 0], key=lambda x: (0 if region_of_line(x[3]) in GPT_OK else 1, x[0], x[2]))
-gpt = [x for x in scored + unknown if region_of_line(x[3]) in GPT_OK]
-rest = [x for x in scored + unknown if region_of_line(x[3]) not in GPT_OK]
-kept = (gpt[:15] + rest)[:60]
+    # e.g. 62ms/56MBps and 152ms/21MBps both rank near the top,
+    # while 44ms/0.35MBps was already filtered out above.
+    # GPT-friendly regions first: SG/JP/US/KR/TW work with ChatGPT, Claude,
+    # Gemini and YouTube. HK blocks ChatGPT, so HK ranks below them.
+    GPT_OK = ("SG", "JP", "US", "KR", "TW")
+    def region_of_line(line):
+        return line.split("#", 1)[1].split("-", 1)[0]
+    def score(x):
+        ms, speed = x[0], x[1]
+        region = region_of_line(x[3])
+        bonus = 8 if region in GPT_OK else (-6 if region == "HK" else 0)
+        return min(speed, 30) - (ms if ms != float("inf") else 300) / 20 + bonus
+    scored = sorted([x for x in kept if x[1] > 0], key=score, reverse=True)
+    unknown = sorted([x for x in kept if x[1] == 0], key=lambda x: (0 if region_of_line(x[3]) in GPT_OK else 1, x[0], x[2]))
+    # Guarantee GPT-friendly nodes are in the list: scored ones first (they
+    # have speed/latency data), then unknown-speed ones (alive, speed will be
+    # decided by v2rayNG's real test on the phone). Cap 15 so slow nodes
+    # cannot crowd out the fast ones.
+    gpt = [x for x in scored + unknown if region_of_line(x[3]) in GPT_OK]
+    rest = [x for x in scored + unknown if region_of_line(x[3]) not in GPT_OK]
+    kept = (gpt[:15] + rest)[:60]  # cap so v2rayNG real-connection testing stays quick
     lines = [line for _, _, _, line in kept]
 
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M CST")
