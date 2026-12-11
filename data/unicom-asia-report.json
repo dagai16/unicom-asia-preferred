@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-10 16:28 CST",
-  "total": 36,
+  "updated": "2026-12-11 09:24 CST",
+  "total": 60,
   "sources": {
     "MJZ": {
       "fetched": 12,
       "new": 12,
-      "alive": 1
+      "alive": 2
     },
     "Mia": {
-      "fetched": 24,
-      "new": 24,
-      "alive": 24
+      "fetched": 28,
+      "new": 28,
+      "alive": 28
     },
     "LZ": {
-      "fetched": 2,
-      "new": 2,
-      "alive": 2
+      "fetched": 8,
+      "new": 8,
+      "alive": 8
     },
     "vvHan": {
       "fetched": 30,
@@ -31,6 +31,89 @@
       "fetched": 15,
       "new": 15,
       "alive": 15
+    },
+    "TC-HK": {
+      "fetched": 10,
+      "new": 9,
+      "alive": 8
+    },
+    "TC-SG": {
+      "fetched": 10,
+      "new": 10,
+      "alive": 10
+    },
+    "TC-JP": {
+      "fetched": 10,
+      "new": 9,
+      "alive": 9
+    },
+    "TC-KR": {
+      "fetched": 10,
+      "new": 9,
+      "alive": 9
+    },
+    "TC-TW": {
+      "fetched": 10,
+      "new": 8,
+      "alive": 8
+    },
+    "S5-HK": {
+      "fetched": 16,
+      "new": 16,
+      "alive": 16
+    },
+    "S5-SG": {
+      "fetched": 27,
+      "new": 27,
+      "alive": 27
+    },
+    "S5-JP": {
+      "fetched": 23,
+      "new": 23,
+      "alive": 22
+    },
+    "S5-KR": {
+      "fetched": 21,
+      "new": 21,
+      "alive": 21
+    },
+    "S5-TW": {
+      "fetched": 6,
+      "new": 6,
+      "alive": 6
+    },
+    "UOUIN": {
+      "fetched": 40,
+      "new": 40,
+      "alive": 40
+    },
+    "Lance": {
+      "fetched": 100,
+      "new": 100,
+      "alive": 100
+    },
+    "cmliu": {
+      "fetched": 34,
+      "new": 34,
+      "alive": 13
+    },
+    "Joname": {
+      "fetched": 100,
+      "new": 98,
+      "alive": 98
+    },
+    "Senflare": {
+      "error": "HTTPError"
+    },
+    "MingYu": {
+      "fetched": 10,
+      "new": 10,
+      "alive": 10
+    },
+    "CF-CU": {
+      "fetched": 4,
+      "new": 4,
+      "alive": 4
     }
   }
 }
