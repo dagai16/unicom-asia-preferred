@@ -20,9 +20,56 @@ SOURCES = [
     ("vvHan", "https://bestcf.tools12345.com/vvhan/ipv4.txt", "all"),
     ("WeTest", "https://bestcf.tools12345.com/wetest/ipv4.txt", "all"),
     ("CFYes", "https://bestcf.tools12345.com/cfyes/ipv4.txt", "all"),
+    # Per-region files: region is known from the file itself, so every
+    # entry here gets a real region label even though it has no ms/speed.
+    ("TC-HK", "https://bestcf.tools12345.com/tiancheng/hk.txt", "all", "HK"),
+    ("TC-SG", "https://bestcf.tools12345.com/tiancheng/sg.txt", "all", "SG"),
+    ("TC-JP", "https://bestcf.tools12345.com/tiancheng/jp.txt", "all", "JP"),
+    ("TC-KR", "https://bestcf.tools12345.com/tiancheng/kr.txt", "all", "KR"),
+    ("TC-TW", "https://bestcf.tools12345.com/tiancheng/tw.txt", "all", "TW"),
+    ("S5-HK", "https://bestcf.tools12345.com/s5gy/hk.txt", "all", "HK"),
+    ("S5-SG", "https://bestcf.tools12345.com/s5gy/sg.txt", "all", "SG"),
+    ("S5-JP", "https://bestcf.tools12345.com/s5gy/jp.txt", "all", "JP"),
+    ("S5-KR", "https://bestcf.tools12345.com/s5gy/kr.txt", "all", "KR"),
+    ("S5-TW", "https://bestcf.tools12345.com/s5gy/tw.txt", "all", "TW"),
+    # New wider pool (checked 2026-12-11): UOUIN has per-carrier ms + mb/s,
+    # LancelotRar is a fresh global scan with SG first, cmliu is mostly SIN,
+    # Joname/Senflare/MingYu are independent GitHub aggregates, and
+    # cf.090227.xyz/cu is a Unicom-only pick (4 IPs, no port in file).
+    ("UOUIN", "https://bestcf.tools12345.com/uouin/all.txt", "all"),
+    ("Lance", "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top100.txt", "all"),
+    ("cmliu", "https://bestcf.pages.dev/cmliu/all.txt", "all"),
+    ("Joname", "https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv4.txt", "all"),
+    ("Senflare", "https://raw.githubusercontent.com/Senflare/Senflare-IP/refs/heads/main/IPlist-Pro.txt", "all"),
+    ("MingYu", "https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv4.txt", "all"),
+    ("CF-CU", "https://cf.090227.xyz/cu", "all"),
 ]
 
 PROMO_IPS = {"162.159.198.1", "162.159.197.1"}
+# Airport/colo codes in source labels -> country code
+COLO = {"HKG": "HK", "SIN": "SG", "NRT": "JP", "HND": "JP", "ICN": "KR",
+        "TPE": "TW", "KUL": "MY", "LAX": "US", "SJC": "US", "SEA": "US",
+        "AMS": "NL", "FRA": "DE", "LHR": "GB"}
+REGION_RE = re.compile(r"\b(HK|JP|KR|SG|TW|MY|CN|US|AE|NL|DE|GB|IN|AT)\b")
+CN_REGION = {"香港": "HK", "日本": "JP", "韩国": "KR", "新加坡": "SG",
+             "台湾": "TW", "马来": "MY", "中国": "CN", "美国": "US"}
+
+
+def region_of(label):
+    """Region from the source's own label; '??' when the source gives none.
+    IP-geolocation is deliberately NOT used: Cloudflare anycast IPs are
+    registered in the US even when they route to an Asian colo."""
+    m = REGION_RE.search(label)
+    if m:
+        return m.group(1)
+    for code, cc in COLO.items():
+        if code in label:
+            return cc
+    for name, cc in CN_REGION.items():
+        if name in label:
+            return cc
+    return "??"
+
 LINE_RE = re.compile(r"^(\d{1,3}(?:\.\d{1,3}){3})(?::(\d{1,5}))?(?:#(.*))?$")
 
 OUT = Path("data/unicom-asia.txt")
@@ -56,7 +103,9 @@ def alive(row):
 
 def main():
     seen, kept, report = set(), [], {}
-    for name, url, rule in SOURCES:
+    for src in SOURCES:
+        name, url, rule = src[0], src[1], src[2]
+        region_fixed = src[3] if len(src) > 3 else None
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "NextKit-monitor"})
             with urllib.request.urlopen(req, timeout=20) as r:
@@ -71,7 +120,7 @@ def main():
             for ip, port, label in ok:
                 m = re.search(r"(\d+(?:\.\d+)?)\s*ms", label)
                 ms = float(m.group(1)) if m else float("inf")
-                sm = re.search(r"(\d+(?:\.\d+)?)\s*MB/s", label)
+                sm = re.search(r"(\d+(?:\.\d+)?)\s*MB/s", label, re.IGNORECASE)
                 speed = float(sm.group(1)) if sm else 0.0
                 if not speed:  # MJZ-style "13M" label, treat as Mbps
                     mm = re.search(r"(\d+(?:\.\d+)?)M\]", label)
@@ -79,7 +128,7 @@ def main():
                 # Known low-bandwidth nodes are traps: low latency, video stalls.
                 if sm and speed < 2:
                     continue
-                tag = name
+                tag = f"{region_fixed or region_of(label)}-{name}"
                 if ms != float("inf"):
                     tag += f"-{ms:g}ms"
                 if speed:
@@ -99,7 +148,7 @@ def main():
         return min(speed, 30) - (ms if ms != float("inf") else 300) / 20
     scored = sorted([x for x in kept if x[1] > 0], key=score, reverse=True)
     unknown = sorted([x for x in kept if x[1] == 0], key=lambda x: (x[0], x[2]))
-    kept = (scored + unknown[:20])[:50]
+    kept = (scored + unknown[:30])[:60]
     lines = [line for _, _, _, line in kept]
 
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M CST")
