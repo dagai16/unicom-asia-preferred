@@ -128,7 +128,7 @@ def main():
                     mm = re.search(r"(\d+(?:\.\d+)?)M\]", label)
                     speed = float(mm.group(1)) / 8 if mm else 0.0
                 # Known low-bandwidth nodes are traps: low latency, video stalls.
-                if sm and speed < 2:
+                if speed and speed < 2:
                     continue
                 region = region_fixed or region_of(label)
                 if region == "??":
@@ -148,12 +148,21 @@ def main():
         return 1
 
     # Score balances both: throughput (capped) minus latency penalty.
-    def score(x):
-        ms, speed = x[0], x[1]
-        return min(speed, 30) - (ms if ms != float("inf") else 300) / 20
-    scored = sorted([x for x in kept if x[1] > 0], key=score, reverse=True)
-    unknown = sorted([x for x in kept if x[1] == 0], key=lambda x: (x[0], x[2]))
-    kept = (scored + unknown[:30])[:60]
+# GPT-friendly regions first: SG/JP/US/KR/TW work with ChatGPT, Claude,
+# Gemini and YouTube. HK blocks ChatGPT, so HK ranks below them.
+GPT_OK = ("SG", "JP", "US", "KR", "TW")
+def region_of_line(line):
+    return line.split("#", 1)[1].split("-", 1)[0]
+def score(x):
+    ms, speed = x[0], x[1]
+    region = region_of_line(x[3])
+    bonus = 8 if region in GPT_OK else (-6 if region == "HK" else 0)
+    return min(speed, 30) - (ms if ms != float("inf") else 300) / 20 + bonus
+scored = sorted([x for x in kept if x[1] > 0], key=score, reverse=True)
+unknown = sorted([x for x in kept if x[1] == 0], key=lambda x: (0 if region_of_line(x[3]) in GPT_OK else 1, x[0], x[2]))
+gpt = [x for x in scored + unknown if region_of_line(x[3]) in GPT_OK]
+rest = [x for x in scored + unknown if region_of_line(x[3]) not in GPT_OK]
+kept = (gpt[:15] + rest)[:60]2.
     lines = [line for _, _, _, line in kept]
 
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M CST")
