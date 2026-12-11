@@ -132,7 +132,7 @@ def main():
                     continue
                 region = region_fixed or region_of(label)
                 if region == "??":
-                    continue
+                    region = "亚太" if ms < 100 else "海外"
                 tag = f"{region}-{name}"
                 if ms != float("inf"):
                     tag += f"-{ms:g}ms"
