@@ -59,10 +59,10 @@ def region_of(label):
     """Region from the source's own label; '??' when the source gives none.
     IP-geolocation is deliberately NOT used: Cloudflare anycast IPs are
     registered in the US even when they route to an Asian colo."""
-    m = REGION_RE.search(label)
-    if m:
-        return m.group(1)
-    for code, cc in COLO.items():
+    62      label = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", label)
+63      m = REGION_RE.search(label)
+64      if m:
+65          return "HK" if m.group(1) == "CN" else m.group(1)
         if code in label:
             return cc
     for name, cc in CN_REGION.items():
