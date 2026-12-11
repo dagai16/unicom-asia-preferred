@@ -70,7 +70,7 @@ def region_of(label):
         if name in label:
             return cc
     return "??"
-    LINE_RE = re.compile(r"^(\d{1,3}(?:\.\d{1,3}){3})(?::(\d{1,5}))?(?:#(.*))?$")
+LINE_RE = re.compile(r"^(\d{1,3}(?:\.\d{1,3}){3})(?::(\d{1,5}))?(?:#(.*))?$")
 
 OUT = Path("data/unicom-asia.txt")
 REPORT = Path("data/unicom-asia-report.json")
