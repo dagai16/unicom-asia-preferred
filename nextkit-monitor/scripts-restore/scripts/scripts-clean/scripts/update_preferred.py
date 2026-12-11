@@ -162,7 +162,7 @@ scored = sorted([x for x in kept if x[1] > 0], key=score, reverse=True)
 unknown = sorted([x for x in kept if x[1] == 0], key=lambda x: (0 if region_of_line(x[3]) in GPT_OK else 1, x[0], x[2]))
 gpt = [x for x in scored + unknown if region_of_line(x[3]) in GPT_OK]
 rest = [x for x in scored + unknown if region_of_line(x[3]) not in GPT_OK]
-kept = (gpt[:15] + rest)[:60]2.
+kept = (gpt[:15] + rest)[:60]
     lines = [line for _, _, _, line in kept]
 
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M CST")
