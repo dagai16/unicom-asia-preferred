@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13 22:46 CST",
+  "updated": "2026-12-14 11:38 CST",
   "total": 60,
   "sources": {
     "MJZ": {
@@ -8,14 +8,14 @@
       "alive": 2
     },
     "Mia": {
-      "fetched": 24,
-      "new": 24,
-      "alive": 24
+      "fetched": 29,
+      "new": 29,
+      "alive": 29
     },
     "LZ": {
-      "fetched": 12,
-      "new": 12,
-      "alive": 12
+      "fetched": 20,
+      "new": 19,
+      "alive": 19
     },
     "vvHan": {
       "fetched": 30,
@@ -34,8 +34,8 @@
     },
     "TC-HK": {
       "fetched": 10,
-      "new": 9,
-      "alive": 9
+      "new": 8,
+      "alive": 8
     },
     "TC-SG": {
       "fetched": 10,
@@ -44,7 +44,7 @@
     },
     "TC-JP": {
       "fetched": 10,
-      "new": 9,
+      "new": 10,
       "alive": 9
     },
     "TC-KR": {
@@ -69,13 +69,13 @@
     },
     "S5-JP": {
       "fetched": 23,
-      "new": 23,
-      "alive": 22
+      "new": 21,
+      "alive": 19
     },
     "S5-KR": {
       "fetched": 21,
-      "new": 21,
-      "alive": 21
+      "new": 20,
+      "alive": 20
     },
     "S5-TW": {
       "fetched": 6,
@@ -95,12 +95,12 @@
     "cmliu": {
       "fetched": 34,
       "new": 34,
-      "alive": 10
+      "alive": 14
     },
     "Joname": {
       "fetched": 96,
-      "new": 94,
-      "alive": 94
+      "new": 95,
+      "alive": 95
     },
     "Senflare": {
       "error": "HTTPError"
