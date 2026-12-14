@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15 04:07 CST",
+  "updated": "2026-12-15 04:37 CST",
   "total": 60,
   "sources": {
     "MJZ": {
@@ -13,9 +13,9 @@
       "alive": 24
     },
     "LZ": {
-      "fetched": 38,
-      "new": 38,
-      "alive": 36
+      "fetched": 25,
+      "new": 25,
+      "alive": 25
     },
     "vvHan": {
       "fetched": 30,
@@ -59,8 +59,8 @@
     },
     "S5-HK": {
       "fetched": 16,
-      "new": 15,
-      "alive": 15
+      "new": 16,
+      "alive": 16
     },
     "S5-SG": {
       "fetched": 27,
@@ -94,7 +94,7 @@
     },
     "cmliu": {
       "fetched": 34,
-      "new": 33,
+      "new": 34,
       "alive": 14
     },
     "Joname": {
@@ -117,8 +117,8 @@
     },
     "LZJ": {
       "fetched": 46,
-      "new": 46,
-      "alive": 46
+      "new": 45,
+      "alive": 45
     },
     "SS": {
       "fetched": 3,
