@@ -45,6 +45,8 @@ SOURCES = [
     ("Senflare", "https://raw.githubusercontent.com/Senflare/Senflare-IP/refs/heads/main/IPlist-Pro.txt", "all"),
     ("MingYu", "https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv4.txt", "all"),
     ("CF-CU", "https://cf.090227.xyz/cu", "all"),
+    ("LZJ", "https://bestcf.pages.dev/lzj/all.txt", "all"),
+    ("SS", "https://raw.githubusercontent.com/svip-s/cloudflare_ip/refs/heads/main/best_ips.txt", "all"),
 ]
 
 ASIA = ("HK", "JP", "KR", "SG", "TW", "MY", "CN", "香港", "日本", "韩国", "新加坡", "台湾", "马来")
@@ -158,28 +160,15 @@ def main():
     # a reported ms value keep their original order at the end).
     # High-throughput nodes first (latency alone is misleading for video),
     # then the rest by reported latency.
-    # Score balances both: throughput (capped) minus latency penalty.
-    # e.g. 62ms/56MBps and 152ms/21MBps both rank near the top,
+    # Pure speed ranking, no region preference: throughput (capped) minus
+    # latency penalty. e.g. 42ms/65MBps ranks first, 152ms/21MBps next,
     # while 44ms/0.35MBps was already filtered out above.
-    # GPT-friendly regions first: SG/JP/US/KR/TW work with ChatGPT, Claude,
-    # Gemini and YouTube. HK blocks ChatGPT, so HK ranks below them.
-    GPT_OK = ("SG", "JP", "US", "KR", "TW")
-    def region_of_line(line):
-        return line.split("#", 1)[1].split("-", 1)[0]
     def score(x):
         ms, speed = x[0], x[1]
-        region = region_of_line(x[3])
-        bonus = 8 if region in GPT_OK else (-6 if region == "HK" else 0)
-        return min(speed, 30) - (ms if ms != float("inf") else 300) / 20 + bonus
+        return min(speed, 30) - (ms if ms != float("inf") else 300) / 20
     scored = sorted([x for x in kept if x[1] > 0], key=score, reverse=True)
-    unknown = sorted([x for x in kept if x[1] == 0], key=lambda x: (0 if region_of_line(x[3]) in GPT_OK else 1, x[0], x[2]))
-    # Guarantee GPT-friendly nodes are in the list: scored ones first (they
-    # have speed/latency data), then unknown-speed ones (alive, speed will be
-    # decided by v2rayNG's real test on the phone). Cap 15 so slow nodes
-    # cannot crowd out the fast ones.
-    gpt = [x for x in scored + unknown if region_of_line(x[3]) in GPT_OK]
-    rest = [x for x in scored + unknown if region_of_line(x[3]) not in GPT_OK]
-    kept = (gpt[:15] + rest)[:60]  # cap so v2rayNG real-connection testing stays quick
+    unknown = sorted([x for x in kept if x[1] == 0], key=lambda x: (x[0], x[2]))
+    kept = (scored + unknown[:30])[:60]  # cap so v2rayNG real-connection testing stays quick
     lines = [line for _, _, _, line in kept]
 
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M CST")
