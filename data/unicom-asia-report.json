@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16 05:37 CST",
+  "updated": "2026-12-16 06:07 CST",
   "total": 60,
   "sources": {
     "MJZ": {
@@ -8,9 +8,9 @@
       "alive": 1
     },
     "Mia": {
-      "fetched": 12,
-      "new": 12,
-      "alive": 11
+      "fetched": 15,
+      "new": 15,
+      "alive": 15
     },
     "LZ": {
       "fetched": 23,
@@ -49,7 +49,7 @@
     },
     "TC-KR": {
       "fetched": 10,
-      "new": 9,
+      "new": 10,
       "alive": 9
     },
     "TC-TW": {
@@ -89,13 +89,13 @@
     },
     "Lance": {
       "fetched": 100,
-      "new": 100,
-      "alive": 100
+      "new": 99,
+      "alive": 99
     },
     "cmliu": {
       "fetched": 34,
       "new": 34,
-      "alive": 11
+      "alive": 13
     },
     "Joname": {
       "fetched": 108,
