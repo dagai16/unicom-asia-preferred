@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15 18:07 CST",
+  "updated": "2026-12-15 18:37 CST",
   "total": 58,
   "sources": {
     "MJZ": {
@@ -13,9 +13,9 @@
       "alive": 15
     },
     "LZ": {
-      "fetched": 19,
-      "new": 19,
-      "alive": 19
+      "fetched": 17,
+      "new": 17,
+      "alive": 17
     },
     "vvHan": {
       "fetched": 30,
@@ -69,8 +69,8 @@
     },
     "S5-JP": {
       "fetched": 23,
-      "new": 22,
-      "alive": 21
+      "new": 21,
+      "alive": 20
     },
     "S5-KR": {
       "fetched": 21,
