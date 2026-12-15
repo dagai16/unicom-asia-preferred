@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16 06:07 CST",
+  "updated": "2026-12-16 06:37 CST",
   "total": 60,
   "sources": {
     "MJZ": {
@@ -117,13 +117,13 @@
     },
     "LZJ": {
       "fetched": 46,
-      "new": 44,
-      "alive": 44
+      "new": 43,
+      "alive": 43
     },
     "SS": {
       "fetched": 36,
       "new": 31,
-      "alive": 31
+      "alive": 29
     }
   }
 }
