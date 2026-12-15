@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-15 17:37 CST",
-  "total": 60,
+  "updated": "2026-12-15 18:07 CST",
+  "total": 58,
   "sources": {
     "MJZ": {
       "fetched": 12,
@@ -8,9 +8,9 @@
       "alive": 1
     },
     "Mia": {
-      "fetched": 8,
-      "new": 8,
-      "alive": 8
+      "fetched": 15,
+      "new": 15,
+      "alive": 15
     },
     "LZ": {
       "fetched": 19,
@@ -95,7 +95,7 @@
     "cmliu": {
       "fetched": 34,
       "new": 34,
-      "alive": 18
+      "alive": 13
     },
     "Joname": {
       "fetched": 108,
