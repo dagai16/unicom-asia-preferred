@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16 08:07 CST",
+  "updated": "2026-12-16 08:37 CST",
   "total": 60,
   "sources": {
     "MJZ": {
@@ -13,9 +13,9 @@
       "alive": 15
     },
     "LZ": {
-      "fetched": 23,
-      "new": 23,
-      "alive": 23
+      "fetched": 30,
+      "new": 30,
+      "alive": 30
     },
     "vvHan": {
       "fetched": 30,
@@ -69,13 +69,13 @@
     },
     "S5-JP": {
       "fetched": 23,
-      "new": 23,
-      "alive": 22
+      "new": 22,
+      "alive": 21
     },
     "S5-KR": {
       "fetched": 21,
-      "new": 20,
-      "alive": 20
+      "new": 19,
+      "alive": 19
     },
     "S5-TW": {
       "fetched": 6,
@@ -122,8 +122,8 @@
     },
     "SS": {
       "fetched": 36,
-      "new": 31,
-      "alive": 30
+      "new": 30,
+      "alive": 29
     }
   }
 }
