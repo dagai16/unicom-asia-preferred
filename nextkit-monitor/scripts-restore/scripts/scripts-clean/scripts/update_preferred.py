@@ -16,7 +16,6 @@ from pathlib import Path
 
 SOURCES = [
     # name, url, keep rule: "asia" = Asia-labelled lines, "unicom" = Unicom-labelled lines
-    ("MJZ", "https://cf.junzhen.qzz.io/best_ips.txt", "all"),
     ("Mia", "https://bestcf.tools12345.com/xinyitang3/ipv4.txt", "all"),
     ("LZ", "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/ubest_ips.txt", "all"),
     ("vvHan", "https://bestcf.tools12345.com/vvhan/ipv4.txt", "all"),
@@ -39,14 +38,24 @@ SOURCES = [
     # Joname/Senflare/MingYu are independent GitHub aggregates, and
     # cf.090227.xyz/cu is a Unicom-only pick (4 IPs, no port in file).
     ("UOUIN", "https://bestcf.tools12345.com/uouin/all.txt", "all"),
+    ("Gslege", "https://bestcf.pages.dev/gslege/Cfxyz.txt", "all"),
+    ("Gslege-JP", "https://bestcf.pages.dev/gslege/JP.txt", "all", "JP"),
+    ("Gslege-SG", "https://bestcf.pages.dev/gslege/SG.txt", "all", "SG"),
+    ("Ahang", "https://raw.githubusercontent.com/ahang39/router/refs/heads/main/all.txt", "all"),
+    ("MeiNRT", "https://raw.githubusercontent.com/meishero/cf-bestip/main/best_ip_dianxin.txt", "all", "JP"),
     ("Lance", "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top100.txt", "all"),
-    ("cmliu", "https://bestcf.pages.dev/cmliu/all.txt", "all"),
     ("Joname", "https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv4.txt", "all"),
-    ("Senflare", "https://raw.githubusercontent.com/Senflare/Senflare-IP/refs/heads/main/IPlist-Pro.txt", "all"),
     ("MingYu", "https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv4.txt", "all"),
     ("CF-CU", "https://cf.090227.xyz/cu", "all"),
     ("LZJ", "https://bestcf.pages.dev/lzj/all.txt", "all"),
     ("SS", "https://raw.githubusercontent.com/svip-s/cloudflare_ip/refs/heads/main/best_ips.txt", "all"),
+    # Added 2026-12-16 after full-web recheck (all fetched+verified that evening):
+    # Gslege speed list (= ZhiXuan top10, ~33MB/s tester-capped, no ms),
+    # Gslege per-region JP/SG, Ahang SG with ms+MB/s, Meishero NRT router-tested
+    # ms+MB/s, Yuanxiawan HKG/SIN labels, vipmc838 carrier-split (Unicom lines
+    # only; currently identical to vvHan Unicom lines, kept as backup).
+    ("YuanHK", "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/refs/heads/main/cfip.txt", "all"),
+    ("vipmc", "https://raw.githubusercontent.com/vipmc838/cf_best_ip/main/cloudflare_bestip.txt", "unicom"),
 ]
 
 ASIA = ("HK", "JP", "KR", "SG", "TW", "MY", "CN", "香港", "日本", "韩国", "新加坡", "台湾", "马来")
@@ -93,7 +102,14 @@ def parse(text, rule):
         ip, port, label = m.group(1), int(m.group(2) or 443), (m.group(3) or "").strip()
         if ip in PROMO_IPS or not (1 <= port <= 65535):
             continue
-        # No operator/region restriction: keep everything, fastest wins.
+        # User is on Guangdong Unicom: lines a source measured on Telecom/
+        # Mobile say nothing about Unicom evening-peak bandwidth and were
+        # occupying ~14 of 32 speed-labelled slots (checked 2026-12-16).
+        # Drop other-carrier-labelled lines; unlabelled lines stay.
+        if ("电信" in label or "移动" in label) and "联通" not in label:
+            continue
+        if rule == "unicom" and "联通" not in label:
+            continue
         rows.append((ip, port, label))
     return rows
 
@@ -119,9 +135,11 @@ def main():
             with urllib.request.urlopen(req, timeout=20) as r:
                 text = r.read().decode("utf-8", "ignore")
             rows = parse(text, rule)
-            fresh = [row for row in rows if (row[0], row[1]) not in seen]
-            for row in fresh:
-                seen.add((row[0], row[1]))
+            fresh = []
+            for row in rows:
+                if (row[0], row[1]) not in seen:
+                    seen.add((row[0], row[1]))
+                    fresh.append(row)
             with ThreadPoolExecutor(max_workers=24) as ex:
                 flags = list(ex.map(alive, fresh))
             ok = [row for row, f in zip(fresh, flags) if f]
@@ -147,7 +165,7 @@ def main():
                     tag += f"-{ms:g}ms"
                 if speed:
                     tag += f"-{speed:g}MBps"
-                kept.append((ms, speed, len(kept), f"{ip}:{port}#{tag}"))
+                kept.append((ms, speed, len(kept), f"{ip}:{port}#{tag}", name))
             report[name] = {"fetched": len(rows), "new": len(fresh), "alive": len(ok)}
         except Exception as e:  # one dead source must not kill the run
             report[name] = {"error": type(e).__name__}
@@ -166,10 +184,33 @@ def main():
     def score(x):
         ms, speed = x[0], x[1]
         return min(speed, 30) - (ms if ms != float("inf") else 300) / 20
-    scored = sorted([x for x in kept if x[1] > 0], key=score, reverse=True)
-    unknown = sorted([x for x in kept if x[1] == 0], key=lambda x: (x[0], x[2]))
-    kept = (scored + unknown[:30])[:60]  # cap so v2rayNG real-connection testing stays quick
-    lines = [line for _, _, _, line in kept]
+    # Diversity caps (2026-12-16): without them the final 60 came from only
+    # 4 of 25 sources. Cap each source so one tester's evening numbers cannot
+    # flood the list; the client still does the real local ranking.
+    def capped(rows, limit, per_source):
+        out, counts = [], {}
+        for x in rows:
+            if counts.get(x[4], 0) >= per_source:
+                continue
+            counts[x[4]] = counts.get(x[4], 0) + 1
+            out.append(x)
+            if len(out) >= limit:
+                break
+        return out
+    scored = capped(sorted([x for x in kept if x[1] > 0], key=score, reverse=True), 30, 8)
+    unknown_ms = capped(sorted([x for x in kept if x[1] == 0 and x[0] != float("inf")],
+                               key=lambda x: (x[0], x[2])), 20, 8)
+    asia_first = lambda x: (0 if x[3].split("#", 1)[1].split("-")[0]
+                            in ("HK", "SG", "JP", "TW", "KR", "MY") else 1, x[2])
+    unknown_noms = capped(sorted([x for x in kept if x[1] == 0 and x[0] == float("inf")],
+                                 key=asia_first), 10, 2)
+    chosen = scored + unknown_ms + unknown_noms
+    if len(chosen) < 60:  # backfill from whatever the caps held back
+        rest = sorted([x for x in kept if x not in chosen],
+                      key=lambda x: (x[0] if x[0] != float("inf") else 999, x[2]))
+        chosen += rest[:60 - len(chosen)]
+    kept = chosen[:60]
+    lines = [line for _, _, _, line, _ in kept]
 
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M CST")
     OUT.parent.mkdir(parents=True, exist_ok=True)
