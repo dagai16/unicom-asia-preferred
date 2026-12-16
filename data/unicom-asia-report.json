@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-16 20:38 CST",
-  "total": 46,
+  "updated": "2026-12-16 21:08 CST",
+  "total": 60,
   "sources": {
     "MJZ": {
       "fetched": 12,
@@ -8,9 +8,9 @@
       "alive": 1
     },
     "Mia": {
-      "fetched": 12,
-      "new": 12,
-      "alive": 12
+      "fetched": 15,
+      "new": 15,
+      "alive": 15
     },
     "LZ": {
       "fetched": 14,
@@ -35,7 +35,7 @@
     "TC-HK": {
       "fetched": 10,
       "new": 10,
-      "alive": 6
+      "alive": 10
     },
     "TC-SG": {
       "fetched": 10,
@@ -50,7 +50,7 @@
     "TC-KR": {
       "fetched": 10,
       "new": 10,
-      "alive": 9
+      "alive": 10
     },
     "TC-TW": {
       "fetched": 10,
@@ -64,8 +64,8 @@
     },
     "S5-SG": {
       "fetched": 27,
-      "new": 26,
-      "alive": 26
+      "new": 27,
+      "alive": 27
     },
     "S5-JP": {
       "fetched": 23,
@@ -79,23 +79,23 @@
     },
     "S5-TW": {
       "fetched": 6,
-      "new": 5,
-      "alive": 5
+      "new": 6,
+      "alive": 6
     },
     "UOUIN": {
       "fetched": 40,
-      "new": 10,
-      "alive": 10
+      "new": 40,
+      "alive": 40
     },
     "Lance": {
       "fetched": 100,
-      "new": 100,
-      "alive": 100
+      "new": 99,
+      "alive": 99
     },
     "cmliu": {
       "fetched": 34,
       "new": 34,
-      "alive": 16
+      "alive": 10
     },
     "Joname": {
       "fetched": 107,
