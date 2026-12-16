@@ -102,12 +102,15 @@ def parse(text, rule):
         ip, port, label = m.group(1), int(m.group(2) or 443), (m.group(3) or "").strip()
         if ip in PROMO_IPS or not (1 <= port <= 65535):
             continue
-        # User is on Guangdong Unicom: lines a source measured on Telecom/
-        # Mobile say nothing about Unicom evening-peak bandwidth and were
-        # occupying ~14 of 32 speed-labelled slots (checked 2026-12-16).
-        # Drop other-carrier-labelled lines; unlabelled lines stay.
+        # User is on Guangdong Unicom. Other-carrier labels only say where
+        # the source measured; the anycast IP can still route well on
+        # Unicom (user confirmed some are fast), so do not drop them all:
+        # keep other-carrier lines only when labelled >=10MB/s, so they
+        # must be clearly fast to take a slot. Unlabelled lines stay.
         if ("电信" in label or "移动" in label) and "联通" not in label:
-            continue
+            sm = re.search(r"(\d+(?:\.\d+)?)\s*MB/s", label, re.IGNORECASE)
+            if not sm or float(sm.group(1)) < 10:
+                continue
         if rule == "unicom" and "联通" not in label:
             continue
         rows.append((ip, port, label))
