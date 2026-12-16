@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-17 00:08 CST",
+  "updated": "2026-12-17 00:37 CST",
   "total": 60,
   "sources": {
     "Mia": {
       "fetched": 8,
       "new": 6,
-      "alive": 6
+      "alive": 5
     },
     "LZ": {
       "fetched": 10,
@@ -135,7 +135,7 @@
     "SS": {
       "fetched": 36,
       "new": 35,
-      "alive": 34
+      "alive": 35
     },
     "YuanHK": {
       "fetched": 15,
