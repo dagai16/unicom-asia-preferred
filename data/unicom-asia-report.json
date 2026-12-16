@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17 06:07 CST",
+  "updated": "2026-12-17 06:37 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -8,9 +8,9 @@
       "alive": 18
     },
     "LZ": {
-      "fetched": 23,
-      "new": 23,
-      "alive": 23
+      "fetched": 20,
+      "new": 20,
+      "alive": 20
     },
     "vvHan": {
       "fetched": 30,
@@ -104,8 +104,8 @@
     },
     "MeiNRT": {
       "fetched": 6,
-      "new": 6,
-      "alive": 6
+      "new": 4,
+      "alive": 4
     },
     "Lance": {
       "fetched": 100,
@@ -134,13 +134,13 @@
     },
     "SS": {
       "fetched": 33,
-      "new": 27,
-      "alive": 27
+      "new": 30,
+      "alive": 30
     },
     "YuanHK": {
       "fetched": 15,
-      "new": 15,
-      "alive": 15
+      "new": 14,
+      "alive": 14
     },
     "vipmc": {
       "fetched": 10,
