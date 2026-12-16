@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16 13:07 CST",
+  "updated": "2026-12-16 13:37 CST",
   "total": 58,
   "sources": {
     "MJZ": {
@@ -10,12 +10,12 @@
     "Mia": {
       "fetched": 17,
       "new": 17,
-      "alive": 17
+      "alive": 16
     },
     "LZ": {
-      "fetched": 21,
-      "new": 21,
-      "alive": 21
+      "fetched": 23,
+      "new": 23,
+      "alive": 23
     },
     "vvHan": {
       "fetched": 30,
@@ -59,8 +59,8 @@
     },
     "S5-HK": {
       "fetched": 16,
-      "new": 16,
-      "alive": 15
+      "new": 15,
+      "alive": 14
     },
     "S5-SG": {
       "fetched": 27,
@@ -69,13 +69,13 @@
     },
     "S5-JP": {
       "fetched": 23,
-      "new": 23,
-      "alive": 22
+      "new": 21,
+      "alive": 20
     },
     "S5-KR": {
       "fetched": 21,
-      "new": 19,
-      "alive": 19
+      "new": 20,
+      "alive": 20
     },
     "S5-TW": {
       "fetched": 6,
@@ -94,8 +94,8 @@
     },
     "cmliu": {
       "fetched": 34,
-      "new": 33,
-      "alive": 8
+      "new": 34,
+      "alive": 15
     },
     "Joname": {
       "fetched": 107,
@@ -117,13 +117,13 @@
     },
     "LZJ": {
       "fetched": 46,
-      "new": 45,
-      "alive": 45
+      "new": 46,
+      "alive": 46
     },
     "SS": {
       "fetched": 36,
-      "new": 35,
-      "alive": 35
+      "new": 33,
+      "alive": 33
     }
   }
 }
