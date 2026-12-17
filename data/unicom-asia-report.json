@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18 03:37 CST",
+  "updated": "2026-12-18 04:07 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -70,7 +70,7 @@
     "S5-KR": {
       "fetched": 21,
       "new": 20,
-      "alive": 20
+      "alive": 19
     },
     "S5-TW": {
       "fetched": 6,
