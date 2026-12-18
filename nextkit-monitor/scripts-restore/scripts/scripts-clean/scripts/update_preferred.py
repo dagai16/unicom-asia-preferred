@@ -8,6 +8,7 @@ Original source order is preserved for that reason.
 import json
 import re
 import socket
+import ssl
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -56,7 +57,19 @@ SOURCES = [
     # only; currently identical to vvHan Unicom lines, kept as backup).
     ("YuanHK", "https://raw.githubusercontent.com/yuanxiawan/cfipv4db/refs/heads/main/cfip.txt", "all"),
     ("vipmc", "https://raw.githubusercontent.com/vipmc838/cf_best_ip/main/cloudflare_bestip.txt", "unicom"),
+    # Landing-pool sources (added 2026-12-18, cf-borrowed-exit method):
+    # public ProxyIP pools screened for residential (家宽) exits. Only
+    # HK/TW rows are taken, and every candidate must pass the real-dial
+    # SNI-relay + ASN/hosting screening in classify_pool() below before
+    # it may enter the list; the 家宽 label is earned there, never taken
+    # from the pool's own label. PoolAPAC is latency-ranked per region,
+    # PoolBestProxy is refreshed through the day, PoolHKTop is the daily
+    # HK top pick. Subscription link and output format are unchanged.
+    ("PoolAPAC", "https://cdn.jsdelivr.net/gh/weduolijia/-CF-IP@main/raw.all", "pool"),
+    ("PoolBestProxy", "https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestProxy/bestproxy&country.txt", "pool"),
+    ("PoolHKTop", "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/HK-TOP10.txt", "all", "HK"),
 ]
+POOL_SOURCES = {"PoolAPAC", "PoolBestProxy", "PoolHKTop"}
 
 ASIA = ("HK", "JP", "KR", "SG", "TW", "MY", "CN", "香港", "日本", "韩国", "新加坡", "台湾", "马来")
 PROMO_IPS = {"162.159.198.1", "162.159.197.1"}
@@ -113,6 +126,8 @@ def parse(text, rule):
                 continue
         if rule == "unicom" and "联通" not in label:
             continue
+        if rule == "pool" and (port != 443 or not re.search(r"\b(HK|TW)\b", label)):
+            continue
         rows.append((ip, port, label))
     return rows
 
@@ -126,6 +141,75 @@ def alive(row):
         except OSError:
             continue
     return False
+
+
+CLOUD_WORDS = ("alibaba", "tencent", "amazon", "google", "microsoft", "oracle",
+               "huawei", "cloud", "hosting", "datacenter", "data center",
+               "vps", "server", "digitalocean", "linode", "vultr", "hetzner",
+               "ovh", "cloudflare", "akamai", "fastly")
+REGION_COUNTRY = {"HK": "Hong Kong", "TW": "Taiwan"}
+
+
+def ip_lookup(ip):
+    """ASN/hosting facts for one IP (ip-api free endpoint), {} on failure."""
+    try:
+        url = (f"http://ip-api.com/json/{ip}"
+               "?fields=status,country,isp,org,as,hosting,proxy,mobile")
+        req = urllib.request.Request(url, headers={"User-Agent": "NextKit-monitor"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            data = json.loads(r.read().decode("utf-8", "ignore"))
+        return data if data.get("status") == "success" else {}
+    except Exception:
+        return {}
+
+
+def relay_exit(ip, port=443):
+    """Real-dial SNI-relay test: ask the candidate IP for a Cloudflare-
+    fronted host and read back the exit IP + colo it relays through.
+    Returns (exit_ip, colo) or (None, None). A pool IP that cannot relay
+    a TLS SNI to Cloudflare is useless as a node entry, however good
+    its label looks."""
+    try:
+        ctx = ssl.create_default_context()
+        with socket.create_connection((ip, port), timeout=6) as raw:
+            with ctx.wrap_socket(raw, server_hostname="www.cloudflare.com") as tls:
+                tls.settimeout(6)
+                tls.sendall(b"GET /cdn-cgi/trace HTTP/1.1\r\n"
+                            b"Host: www.cloudflare.com\r\n"
+                            b"Connection: close\r\n\r\n")
+                body = b""
+                while len(body) < 4096:
+                    chunk = tls.recv(1024)
+                    if not chunk:
+                        break
+                    body += chunk
+        fields = dict(line.split("=", 1) for line in
+                      body.decode("utf-8", "ignore").splitlines() if "=" in line)
+        return fields.get("ip"), fields.get("colo")
+    except Exception:
+        return None, None
+
+
+def classify_pool(ip, port, region):
+    """Screen one landing-pool candidate (cf-borrowed-exit method).
+
+    Returns "home" only when the relay real-dial passes AND the exit
+    lookup shows a consumer access provider in the labelled region with
+    hosting/proxy flags clear. Returns "landing" when it relays but
+    exits through a datacentre. Returns None when it does not relay at
+    all, so the entry is dropped instead of padded into the list."""
+    exit_ip, _colo = relay_exit(ip, port)
+    if not exit_ip:
+        return None
+    info = ip_lookup(exit_ip)
+    if not info:
+        return "landing"  # relays, but exit unverified: never call it 家宽
+    isp = f"{info.get('isp', '')} {info.get('org', '')} {info.get('as', '')}".lower()
+    if (not info.get("hosting") and not info.get("proxy")
+            and info.get("country") == REGION_COUNTRY.get(region)
+            and not any(word in isp for word in CLOUD_WORDS)):
+        return "home"
+    return "landing"
 
 
 def main():
@@ -146,6 +230,13 @@ def main():
             with ThreadPoolExecutor(max_workers=24) as ex:
                 flags = list(ex.map(alive, fresh))
             ok = [row for row, f in zip(fresh, flags) if f]
+            pool_class = {}
+            if name in POOL_SOURCES and ok:
+                def _classify(row):
+                    region = region_fixed or region_of(row[2])
+                    return row[0], classify_pool(row[0], row[1], region)
+                with ThreadPoolExecutor(max_workers=8) as ex:
+                    pool_class = dict(ex.map(_classify, ok))
             for ip, port, label in ok:
                 m = re.search(r"(\d+(?:\.\d+)?)\s*ms", label)
                 ms = float(m.group(1)) if m else float("inf")
@@ -163,13 +254,27 @@ def main():
                     # source-reported latency (tester is in China): <100ms is
                     # almost certainly an Asia colo, >=100ms is overseas.
                     region = "亚太" if ms < 100 else "海外"
-                tag = f"{region}-{name}"
+                home = False
+                if name in POOL_SOURCES:
+                    kind = pool_class.get(ip)
+                    if kind is None:
+                        continue  # did not relay on real dial: drop it
+                    home = kind == "home"
+                    tag = f"{region}-{'家宽' if home else '落地'}"
+                else:
+                    tag = f"{region}-{name}"
                 if ms != float("inf"):
                     tag += f"-{ms:g}ms"
                 if speed:
                     tag += f"-{speed:g}MBps"
-                kept.append((ms, speed, len(kept), f"{ip}:{port}#{tag}", name))
+                kept.append((ms, speed, len(kept), f"{ip}:{port}#{tag}", name, home))
             report[name] = {"fetched": len(rows), "new": len(fresh), "alive": len(ok)}
+            if pool_class:
+                report[name]["pool"] = {
+                    "home": sum(1 for v in pool_class.values() if v == "home"),
+                    "landing": sum(1 for v in pool_class.values() if v == "landing"),
+                    "dropped": sum(1 for v in pool_class.values() if v is None),
+                }
         except Exception as e:  # one dead source must not kill the run
             report[name] = {"error": type(e).__name__}
 
@@ -208,7 +313,7 @@ def main():
         return out
     scored = capped(sorted([x for x in kept if x[1] > 0], key=score, reverse=True), 24, 8)
     unknown_ms = capped(sorted([x for x in kept if x[1] == 0 and x[0] != float("inf")],
-                               key=lambda x: (x[0], x[2])), 18, 8)
+                               key=lambda x: (not x[5], x[0], x[2])), 18, 8)
     # Unlabelled per-region nodes (TC-HK/S5-HK etc.) carry no ms/speed,
     # so they used to get only 10 slots and HK was treated the same as
     # SG/JP. On the user's line HK is consistently the fastest region,
@@ -223,7 +328,7 @@ def main():
                       key=lambda x: (x[0] if x[0] != float("inf") else 999, x[2]))
         chosen += rest[:60 - len(chosen)]
     kept = chosen[:60]
-    lines = [line for _, _, _, line, _ in kept]
+    lines = [line for _, _, _, line, _, _ in kept]
 
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M CST")
     OUT.parent.mkdir(parents=True, exist_ok=True)
