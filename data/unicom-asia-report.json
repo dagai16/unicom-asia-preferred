@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 01:38 CST",
+  "updated": "2026-12-19 02:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -55,7 +55,7 @@
     "S5-HK": {
       "fetched": 16,
       "new": 16,
-      "alive": 15
+      "alive": 14
     },
     "S5-SG": {
       "fetched": 27,
@@ -129,13 +129,13 @@
     },
     "LZJ": {
       "fetched": 52,
-      "new": 49,
-      "alive": 49
+      "new": 50,
+      "alive": 50
     },
     "SS": {
-      "fetched": 33,
-      "new": 28,
-      "alive": 28
+      "fetched": 14,
+      "new": 13,
+      "alive": 13
     },
     "YuanHK": {
       "fetched": 15,
