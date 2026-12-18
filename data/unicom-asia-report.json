@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-18 07:37 CST",
+  "updated": "2026-12-18 08:07 CST",
   "total": 60,
   "sources": {
     "Mia": {
       "fetched": 22,
       "new": 20,
-      "alive": 19
+      "alive": 18
     },
     "LZ": {
       "fetched": 25,
@@ -99,8 +99,8 @@
     },
     "Ahang": {
       "fetched": 10,
-      "new": 9,
-      "alive": 9
+      "new": 10,
+      "alive": 10
     },
     "MeiNRT": {
       "fetched": 6,
@@ -109,8 +109,8 @@
     },
     "Lance": {
       "fetched": 100,
-      "new": 100,
-      "alive": 100
+      "new": 99,
+      "alive": 99
     },
     "Joname": {
       "fetched": 101,
