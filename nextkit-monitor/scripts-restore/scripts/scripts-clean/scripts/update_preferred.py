@@ -186,7 +186,13 @@ def main():
     # while 44ms/0.35MBps was already filtered out above.
     def score(x):
         ms, speed = x[0], x[1]
-        return min(speed, 30) - (ms if ms != float("inf") else 300) / 20
+        region = x[3].split("#", 1)[1].split("-")[0]
+        # User's phone tests (2026-12-18 evening): SG/JP-labelled nodes
+        # repeatedly measured 1000ms+ on Guangdong Unicom despite fast
+        # source labels, while HK nodes measured fastest. Source labels
+        # are measured elsewhere, so penalise SG/JP and favour HK/TW.
+        bonus = {"HK": 6, "TW": 3, "亚太": 3, "KR": 0, "SG": -6, "JP": -6}.get(region, 0)
+        return min(speed, 30) - (ms if ms != float("inf") else 300) / 20 + bonus
     # Diversity caps (2026-12-16): without them the final 60 came from only
     # 4 of 25 sources. Cap each source so one tester's evening numbers cannot
     # flood the list; the client still does the real local ranking.
@@ -200,13 +206,17 @@ def main():
             if len(out) >= limit:
                 break
         return out
-    scored = capped(sorted([x for x in kept if x[1] > 0], key=score, reverse=True), 30, 8)
+    scored = capped(sorted([x for x in kept if x[1] > 0], key=score, reverse=True), 24, 8)
     unknown_ms = capped(sorted([x for x in kept if x[1] == 0 and x[0] != float("inf")],
-                               key=lambda x: (x[0], x[2])), 20, 8)
-    asia_first = lambda x: (0 if x[3].split("#", 1)[1].split("-")[0]
-                            in ("HK", "SG", "JP", "TW", "KR", "MY") else 1, x[2])
+                               key=lambda x: (x[0], x[2])), 18, 8)
+    # Unlabelled per-region nodes (TC-HK/S5-HK etc.) carry no ms/speed,
+    # so they used to get only 10 slots and HK was treated the same as
+    # SG/JP. On the user's line HK is consistently the fastest region,
+    # so rank HK first and give this group more room.
+    region_rank = {"HK": 0, "TW": 1, "KR": 2, "MY": 3, "SG": 4, "JP": 5}
+    asia_first = lambda x: (region_rank.get(x[3].split("#", 1)[1].split("-")[0], 6), x[2])
     unknown_noms = capped(sorted([x for x in kept if x[1] == 0 and x[0] == float("inf")],
-                                 key=asia_first), 10, 2)
+                                 key=asia_first), 18, 4)
     chosen = scored + unknown_ms + unknown_noms
     if len(chosen) < 60:  # backfill from whatever the caps held back
         rest = sorted([x for x in kept if x not in chosen],
