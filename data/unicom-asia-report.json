@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 00:08 CST",
+  "updated": "2026-12-19 00:38 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -8,9 +8,9 @@
       "alive": 6
     },
     "LZ": {
-      "fetched": 1,
-      "new": 1,
-      "alive": 1
+      "fetched": 2,
+      "new": 2,
+      "alive": 2
     },
     "vvHan": {
       "fetched": 10,
@@ -35,7 +35,7 @@
     "TC-SG": {
       "fetched": 10,
       "new": 10,
-      "alive": 9
+      "alive": 10
     },
     "TC-JP": {
       "fetched": 10,
@@ -118,9 +118,9 @@
       "alive": 93
     },
     "MingYu": {
-      "fetched": 4,
-      "new": 4,
-      "alive": 4
+      "fetched": 10,
+      "new": 10,
+      "alive": 10
     },
     "CF-CU": {
       "fetched": 4,
@@ -135,7 +135,7 @@
     "SS": {
       "fetched": 33,
       "new": 28,
-      "alive": 28
+      "alive": 25
     },
     "YuanHK": {
       "fetched": 15,
