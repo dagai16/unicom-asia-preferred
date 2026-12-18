@@ -10,6 +10,7 @@ import re
 import socket
 import ssl
 import sys
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
@@ -190,27 +191,62 @@ def relay_exit(ip, port=443):
         return None, None
 
 
+def relay_speed(ip, port=443, nbytes=3000000):
+    """Download throughput through the SNI relay, MB/s (0 on failure).
+    Same quality bar as the rest of the list: a node that cannot move
+    data does not enter, however clean its exit classification is."""
+    try:
+        ctx = ssl.create_default_context()
+        with socket.create_connection((ip, port), timeout=6) as raw:
+            with ctx.wrap_socket(raw, server_hostname="speed.cloudflare.com") as tls:
+                tls.settimeout(10)
+                tls.sendall(f"GET /__down?bytes={nbytes} HTTP/1.1\r\n"
+                            "Host: speed.cloudflare.com\r\n"
+                            "Connection: close\r\n\r\n".encode())
+                got, started = 0, None
+                while got < nbytes:
+                    chunk = tls.recv(65536)
+                    if not chunk:
+                        break
+                    if started is None:
+                        started = time.time()
+                    got += len(chunk)
+                elapsed = time.time() - started if started else 0
+                if got < 500000 or elapsed <= 0:
+                    return 0.0
+                return got / elapsed / 1000000
+    except Exception:
+        return 0.0
+
+
+# Pool quality bar (user, 2026-12-18: 家宽也要满足条件才能放进来,
+# 跟之前一样): source latency at most 100ms when labelled, and measured
+# relay throughput at least 2.5MB/s. The first pool batch entered on
+# classification alone and was slow on his phone, hence the speed gate.
+POOL_MAX_MS = 100
+POOL_MIN_MBPS = 2.5
+
+
 def classify_pool(ip, port, region):
     """Screen one landing-pool candidate (cf-borrowed-exit method).
 
-    Returns "home" only when the relay real-dial passes AND the exit
-    lookup shows a consumer access provider in the labelled region with
-    hosting/proxy flags clear. Returns "landing" when it relays but
-    exits through a datacentre. Returns None when it does not relay at
-    all, so the entry is dropped instead of padded into the list."""
+    Returns (kind, mbps): kind is "home" only when the relay real-dial
+    passes AND the exit lookup shows a consumer access provider in the
+    labelled region with hosting/proxy flags clear; "landing" when it
+    relays but exits through a datacentre; None when it does not relay
+    at all. mbps is the measured relay throughput, gated by the caller."""
     exit_ip, _colo = relay_exit(ip, port)
     if not exit_ip:
-        return None
+        return None, 0.0
     info = ip_lookup(exit_ip)
-    if not info:
-        return "landing"  # relays, but exit unverified: never call it 家宽
-    isp = f"{info.get('isp', '')} {info.get('org', '')} {info.get('as', '')}".lower()
-    if (not info.get("hosting") and not info.get("proxy")
-            and info.get("country") == REGION_COUNTRY.get(region)
-            and not any(word in isp for word in CLOUD_WORDS)):
-        return "home"
-    return "landing"
-
+    kind = "landing"  # relays, exit unverified/datacentre: never 家宽
+    if info:
+        isp = f"{info.get('isp', '')} {info.get('org', '')} {info.get('as', '')}".lower()
+        if (not info.get("hosting") and not info.get("proxy")
+                and info.get("country") == REGION_COUNTRY.get(region)
+                and not any(word in isp for word in CLOUD_WORDS)):
+            kind = "home"
+    return kind, relay_speed(ip, port)
 
 def main():
     seen, kept, report = set(), [], {}
@@ -256,10 +292,15 @@ def main():
                     region = "亚太" if ms < 100 else "海外"
                 home = False
                 if name in POOL_SOURCES:
-                    kind = pool_class.get(ip)
+                    kind, mbps = pool_class.get(ip, (None, 0.0))
                     if kind is None:
                         continue  # did not relay on real dial: drop it
+                    if ms != float("inf") and ms > POOL_MAX_MS:
+                        continue  # source latency too high, same bar as before
+                    if mbps < POOL_MIN_MBPS:
+                        continue  # relay too slow for video, same bar as before
                     home = kind == "home"
+                    speed = round(mbps, 1)
                     tag = f"{region}-{'家宽' if home else '落地'}"
                 else:
                     tag = f"{region}-{name}"
@@ -271,9 +312,11 @@ def main():
             report[name] = {"fetched": len(rows), "new": len(fresh), "alive": len(ok)}
             if pool_class:
                 report[name]["pool"] = {
-                    "home": sum(1 for v in pool_class.values() if v == "home"),
-                    "landing": sum(1 for v in pool_class.values() if v == "landing"),
-                    "dropped": sum(1 for v in pool_class.values() if v is None),
+                    "home": sum(1 for v in pool_class.values() if v[0] == "home"),
+                    "landing": sum(1 for v in pool_class.values() if v[0] == "landing"),
+                    "dropped": sum(1 for v in pool_class.values() if v[0] is None),
+                    "slow": sum(1 for v in pool_class.values()
+                                if v[0] is not None and v[1] < POOL_MIN_MBPS),
                 }
         except Exception as e:  # one dead source must not kill the run
             report[name] = {"error": type(e).__name__}
