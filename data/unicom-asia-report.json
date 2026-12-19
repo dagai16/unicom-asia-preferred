@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 02:08 CST",
+  "updated": "2026-12-20 02:38 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -8,9 +8,9 @@
       "alive": 13
     },
     "LZ": {
-      "fetched": 4,
-      "new": 4,
-      "alive": 4
+      "fetched": 9,
+      "new": 8,
+      "alive": 8
     },
     "vvHan": {
       "fetched": 10,
@@ -153,9 +153,9 @@
       "alive": 10,
       "pool": {
         "home": 2,
-        "landing": 4,
-        "dropped": 4,
-        "slow": 6
+        "landing": 5,
+        "dropped": 3,
+        "slow": 5
       }
     },
     "PoolBestProxy": {
