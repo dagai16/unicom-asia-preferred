@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-19 17:38 CST",
+  "updated": "2026-12-19 18:09 CST",
   "total": 60,
   "sources": {
     "Mia": {
-      "fetched": 16,
-      "new": 14,
+      "fetched": 17,
+      "new": 15,
       "alive": 13
     },
     "LZ": {
@@ -44,7 +44,7 @@
     },
     "TC-KR": {
       "fetched": 10,
-      "new": 8,
+      "new": 9,
       "alive": 8
     },
     "TC-TW": {
@@ -139,8 +139,8 @@
     },
     "YuanHK": {
       "fetched": 15,
-      "new": 15,
-      "alive": 15
+      "new": 14,
+      "alive": 14
     },
     "vipmc": {
       "fetched": 10,
