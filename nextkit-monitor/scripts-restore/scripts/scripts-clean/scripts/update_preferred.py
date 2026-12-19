@@ -5,7 +5,6 @@ Runs in GitHub Actions. The runner is NOT on China Unicom, so TCP checks here
 only filter out dead endpoints; they do not rank latency for Unicom users.
 Original source order is preserved for that reason.
 """
-import ipaddress
 import json
 import re
 import socket
@@ -249,28 +248,6 @@ def classify_pool(ip, port, region):
             kind = "home"
     return kind, relay_speed(ip, port)
 
-# Cloudflare's published IPv4 ranges. Entries outside them are third-
-# party relays (TC/S5/Mia-style HK/TW hosts): delay tests love them, but
-# their bandwidth is unverified and video stalls when auto-select picks
-# one. Same rule the user set for 家宽 (2026-12-18): meet the condition
-# or do not enter -- HK/TW relay entries must pass the measured relay
-# throughput gate too. CF anycast entries keep their source labels.
-CF_NETS = [ipaddress.ip_network(c) for c in (
-    "173.245.48.0/20", "103.21.244.0/22", "103.22.200.0/22",
-    "103.31.4.0/22", "141.101.64.0/18", "108.162.192.0/18",
-    "190.93.240.0/20", "188.114.96.0/20", "197.234.240.0/22",
-    "198.41.128.0/17", "162.158.0.0/15", "104.16.0.0/13",
-    "104.24.0.0/14", "172.64.0.0/13", "131.0.72.0/22")]
-
-
-def is_cf_ip(ip):
-    try:
-        addr = ipaddress.ip_address(ip)
-    except ValueError:
-        return False
-    return any(addr in net for net in CF_NETS)
-
-
 def main():
     seen, kept, report = set(), [], {}
     for src in SOURCES:
@@ -290,16 +267,6 @@ def main():
                 flags = list(ex.map(alive, fresh))
             ok = [row for row, f in zip(fresh, flags) if f]
             pool_class = {}
-            relay_speeds = {}
-            if name not in POOL_SOURCES and ok:
-                def _relay(row):
-                    region = region_fixed or region_of(row[2])
-                    if region in ("HK", "TW") and not is_cf_ip(row[0]):
-                        return row[0], relay_speed(row[0], row[1], 2000000)
-                    return row[0], None
-                with ThreadPoolExecutor(max_workers=8) as ex:
-                    relay_speeds = {ip: v for ip, v in ex.map(_relay, ok)
-                                    if v is not None}
             if name in POOL_SOURCES and ok:
                 def _classify(row):
                     region = region_fixed or region_of(row[2])
@@ -324,11 +291,6 @@ def main():
                     # almost certainly an Asia colo, >=100ms is overseas.
                     region = "亚太" if ms < 100 else "海外"
                 home = False
-                if ip in relay_speeds:
-                    if relay_speeds[ip] < POOL_MIN_MBPS:
-                        continue  # slow relay: delay-fast, video-stalling
-                    if not speed:
-                        speed = round(relay_speeds[ip], 1)
                 if name in POOL_SOURCES:
                     kind, mbps = pool_class.get(ip, (None, 0.0))
                     if kind is None:
@@ -348,12 +310,6 @@ def main():
                     tag += f"-{speed:g}MBps"
                 kept.append((ms, speed, len(kept), f"{ip}:{port}#{tag}", name, home))
             report[name] = {"fetched": len(rows), "new": len(fresh), "alive": len(ok)}
-            if relay_speeds:
-                report[name]["relay"] = {
-                    "screened": len(relay_speeds),
-                    "slow_dropped": sum(1 for v in relay_speeds.values()
-                                        if v < POOL_MIN_MBPS),
-                }
             if pool_class:
                 report[name]["pool"] = {
                     "home": sum(1 for v in pool_class.values() if v[0] == "home"),
