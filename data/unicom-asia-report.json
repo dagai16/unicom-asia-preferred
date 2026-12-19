@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-19 08:38 CST",
+  "updated": "2026-12-19 09:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
-      "fetched": 25,
-      "new": 23,
-      "alive": 23
+      "fetched": 28,
+      "new": 26,
+      "alive": 26
     },
     "LZ": {
       "fetched": 24,
       "new": 24,
-      "alive": 24
+      "alive": 23
     },
     "vvHan": {
-      "fetched": 21,
-      "new": 21,
-      "alive": 21
+      "fetched": 20,
+      "new": 20,
+      "alive": 20
     },
     "WeTest": {
       "fetched": 5,
@@ -29,8 +29,8 @@
     },
     "TC-HK": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 9,
+      "alive": 9
     },
     "TC-SG": {
       "fetched": 10,
@@ -39,18 +39,18 @@
     },
     "TC-JP": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 9,
+      "alive": 9
     },
     "TC-KR": {
       "fetched": 10,
-      "new": 9,
+      "new": 8,
       "alive": 8
     },
     "TC-TW": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 9,
+      "alive": 9
     },
     "S5-HK": {
       "fetched": 16,
@@ -59,8 +59,8 @@
     },
     "S5-SG": {
       "fetched": 27,
-      "new": 26,
-      "alive": 26
+      "new": 27,
+      "alive": 27
     },
     "S5-JP": {
       "fetched": 23,
@@ -78,9 +78,9 @@
       "alive": 6
     },
     "UOUIN": {
-      "fetched": 31,
-      "new": 30,
-      "alive": 30
+      "fetched": 26,
+      "new": 26,
+      "alive": 26
     },
     "Gslege": {
       "fetched": 10,
@@ -114,8 +114,8 @@
     },
     "Joname": {
       "fetched": 98,
-      "new": 98,
-      "alive": 98
+      "new": 97,
+      "alive": 97
     },
     "MingYu": {
       "fetched": 10,
@@ -134,13 +134,13 @@
     },
     "SS": {
       "fetched": 14,
-      "new": 10,
-      "alive": 10
+      "new": 11,
+      "alive": 11
     },
     "YuanHK": {
       "fetched": 15,
-      "new": 15,
-      "alive": 15
+      "new": 14,
+      "alive": 14
     },
     "vipmc": {
       "fetched": 10,
@@ -150,12 +150,12 @@
     "PoolAPAC": {
       "fetched": 19,
       "new": 18,
-      "alive": 11,
+      "alive": 10,
       "pool": {
         "home": 3,
-        "landing": 6,
+        "landing": 5,
         "dropped": 2,
-        "slow": 9
+        "slow": 8
       }
     },
     "PoolBestProxy": {
