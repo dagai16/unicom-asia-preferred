@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-21 05:37 CST",
+  "updated": "2026-12-21 06:07 CST",
   "total": 60,
   "sources": {
     "Mia": {
-      "fetched": 17,
-      "new": 15,
-      "alive": 15
+      "fetched": 20,
+      "new": 18,
+      "alive": 18
     },
     "LZ": {
       "fetched": 22,
-      "new": 21,
-      "alive": 21
+      "new": 16,
+      "alive": 16
     },
     "vvHan": {
-      "fetched": 11,
-      "new": 11,
-      "alive": 11
+      "fetched": 21,
+      "new": 21,
+      "alive": 21
     },
     "WeTest": {
       "fetched": 5,
@@ -39,13 +39,13 @@
     },
     "TC-JP": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 9,
+      "alive": 9
     },
     "TC-KR": {
       "fetched": 10,
-      "new": 9,
-      "alive": 9
+      "new": 8,
+      "alive": 8
     },
     "TC-TW": {
       "fetched": 10,
@@ -78,9 +78,9 @@
       "alive": 6
     },
     "UOUIN": {
-      "fetched": 22,
-      "new": 22,
-      "alive": 22
+      "fetched": 37,
+      "new": 37,
+      "alive": 37
     },
     "Gslege": {
       "fetched": 10,
@@ -153,9 +153,9 @@
       "alive": 11,
       "pool": {
         "home": 3,
-        "landing": 6,
-        "dropped": 2,
-        "slow": 9
+        "landing": 5,
+        "dropped": 3,
+        "slow": 4
       }
     },
     "PoolBestProxy": {
@@ -177,7 +177,7 @@
         "home": 0,
         "landing": 1,
         "dropped": 0,
-        "slow": 1
+        "slow": 0
       }
     }
   }
