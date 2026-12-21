@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22 04:38 CST",
+  "updated": "2026-12-22 05:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -10,7 +10,7 @@
     "LZ": {
       "fetched": 26,
       "new": 26,
-      "alive": 26
+      "alive": 25
     },
     "vvHan": {
       "fetched": 11,
@@ -35,7 +35,7 @@
     "TC-SG": {
       "fetched": 10,
       "new": 10,
-      "alive": 9
+      "alive": 10
     },
     "TC-JP": {
       "fetched": 10,
@@ -150,11 +150,11 @@
     "PoolAPAC": {
       "fetched": 19,
       "new": 18,
-      "alive": 9,
+      "alive": 10,
       "pool": {
         "home": 2,
         "landing": 5,
-        "dropped": 2,
+        "dropped": 3,
         "slow": 4
       }
     },
@@ -177,7 +177,7 @@
         "home": 0,
         "landing": 1,
         "dropped": 0,
-        "slow": 1
+        "slow": 0
       }
     }
   }
