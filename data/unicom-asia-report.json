@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-23 09:38 CST",
+  "updated": "2026-12-23 10:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
       "fetched": 23,
       "new": 21,
-      "alive": 20
+      "alive": 18
     },
     "LZ": {
       "fetched": 20,
@@ -150,12 +150,12 @@
     "PoolAPAC": {
       "fetched": 19,
       "new": 17,
-      "alive": 9,
+      "alive": 8,
       "pool": {
         "home": 1,
-        "landing": 5,
+        "landing": 4,
         "dropped": 3,
-        "slow": 6
+        "slow": 3
       }
     },
     "PoolBestProxy": {
