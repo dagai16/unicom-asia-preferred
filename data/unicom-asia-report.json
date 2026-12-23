@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23 15:39 CST",
+  "updated": "2026-12-23 16:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -153,8 +153,8 @@
       "alive": 8,
       "pool": {
         "home": 1,
-        "landing": 4,
-        "dropped": 3,
+        "landing": 5,
+        "dropped": 2,
         "slow": 3
       }
     },
@@ -177,7 +177,7 @@
         "home": 0,
         "landing": 1,
         "dropped": 0,
-        "slow": 1
+        "slow": 0
       }
     }
   }
