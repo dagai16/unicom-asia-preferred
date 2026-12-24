@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 12:08 CST",
+  "updated": "2026-12-24 12:38 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -8,9 +8,9 @@
       "alive": 16
     },
     "LZ": {
-      "fetched": 14,
-      "new": 11,
-      "alive": 11
+      "fetched": 15,
+      "new": 12,
+      "alive": 12
     },
     "vvHan": {
       "fetched": 12,
@@ -39,8 +39,8 @@
     },
     "TC-JP": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 9,
+      "alive": 9
     },
     "TC-KR": {
       "fetched": 10,
@@ -69,8 +69,8 @@
     },
     "S5-KR": {
       "fetched": 21,
-      "new": 20,
-      "alive": 20
+      "new": 19,
+      "alive": 19
     },
     "S5-TW": {
       "fetched": 6,
@@ -104,8 +104,8 @@
     },
     "MeiNRT": {
       "fetched": 6,
-      "new": 4,
-      "alive": 4
+      "new": 3,
+      "alive": 3
     },
     "Lance": {
       "fetched": 100,
@@ -113,14 +113,14 @@
       "alive": 100
     },
     "Joname": {
-      "fetched": 99,
-      "new": 98,
-      "alive": 98
+      "fetched": 109,
+      "new": 107,
+      "alive": 107
     },
     "MingYu": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 0,
+      "alive": 0
     },
     "CF-CU": {
       "fetched": 4,
@@ -134,13 +134,13 @@
     },
     "SS": {
       "fetched": 37,
-      "new": 31,
-      "alive": 31
+      "new": 32,
+      "alive": 32
     },
     "YuanHK": {
       "fetched": 15,
-      "new": 14,
-      "alive": 14
+      "new": 0,
+      "alive": 0
     },
     "vipmc": {
       "fetched": 10,
@@ -150,12 +150,12 @@
     "PoolAPAC": {
       "fetched": 19,
       "new": 17,
-      "alive": 8,
+      "alive": 9,
       "pool": {
         "home": 1,
         "landing": 5,
-        "dropped": 2,
-        "slow": 2
+        "dropped": 3,
+        "slow": 3
       }
     },
     "PoolBestProxy": {
