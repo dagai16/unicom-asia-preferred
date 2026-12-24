@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 15:37 CST",
+  "updated": "2026-12-24 16:09 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -150,12 +150,12 @@
     "PoolAPAC": {
       "fetched": 19,
       "new": 17,
-      "alive": 8,
+      "alive": 9,
       "pool": {
         "home": 1,
-        "landing": 3,
-        "dropped": 4,
-        "slow": 4
+        "landing": 5,
+        "dropped": 3,
+        "slow": 3
       }
     },
     "PoolBestProxy": {
@@ -177,7 +177,7 @@
         "home": 0,
         "landing": 1,
         "dropped": 0,
-        "slow": 1
+        "slow": 0
       }
     }
   }
