@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 09:08 CST",
+  "updated": "2026-12-24 09:38 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -104,8 +104,8 @@
     },
     "MeiNRT": {
       "fetched": 6,
-      "new": 5,
-      "alive": 5
+      "new": 4,
+      "alive": 4
     },
     "Lance": {
       "fetched": 100,
