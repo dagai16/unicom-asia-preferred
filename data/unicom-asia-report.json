@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 14:38 CST",
+  "updated": "2026-12-24 15:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -9,8 +9,8 @@
     },
     "LZ": {
       "fetched": 13,
-      "new": 10,
-      "alive": 10
+      "new": 9,
+      "alive": 9
     },
     "vvHan": {
       "fetched": 12,
@@ -45,7 +45,7 @@
     "TC-KR": {
       "fetched": 10,
       "new": 9,
-      "alive": 8
+      "alive": 9
     },
     "TC-TW": {
       "fetched": 10,
@@ -54,8 +54,8 @@
     },
     "S5-HK": {
       "fetched": 16,
-      "new": 16,
-      "alive": 15
+      "new": 15,
+      "alive": 14
     },
     "S5-SG": {
       "fetched": 27,
@@ -69,8 +69,8 @@
     },
     "S5-KR": {
       "fetched": 21,
-      "new": 19,
-      "alive": 19
+      "new": 20,
+      "alive": 20
     },
     "S5-TW": {
       "fetched": 6,
@@ -78,9 +78,9 @@
       "alive": 6
     },
     "UOUIN": {
-      "fetched": 31,
-      "new": 31,
-      "alive": 31
+      "fetched": 21,
+      "new": 21,
+      "alive": 21
     },
     "Gslege": {
       "fetched": 10,
@@ -134,8 +134,8 @@
     },
     "SS": {
       "fetched": 37,
-      "new": 34,
-      "alive": 34
+      "new": 33,
+      "alive": 33
     },
     "YuanHK": {
       "fetched": 15,
@@ -150,12 +150,12 @@
     "PoolAPAC": {
       "fetched": 19,
       "new": 17,
-      "alive": 9,
+      "alive": 8,
       "pool": {
         "home": 1,
-        "landing": 5,
+        "landing": 4,
         "dropped": 3,
-        "slow": 6
+        "slow": 5
       }
     },
     "PoolBestProxy": {
