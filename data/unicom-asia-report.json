@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25 16:38 CST",
+  "updated": "2026-12-25 17:09 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -83,9 +83,9 @@
       "alive": 21
     },
     "Gslege": {
-      "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "fetched": 0,
+      "new": 0,
+      "alive": 0
     },
     "Gslege-JP": {
       "fetched": 19,
@@ -112,8 +112,8 @@
     },
     "Joname": {
       "fetched": 110,
-      "new": 100,
-      "alive": 100
+      "new": 110,
+      "alive": 110
     },
     "MingYu": {
       "fetched": 10,
@@ -148,12 +148,12 @@
     "PoolAPAC": {
       "fetched": 19,
       "new": 17,
-      "alive": 9,
+      "alive": 8,
       "pool": {
-        "home": 1,
+        "home": 0,
         "landing": 5,
         "dropped": 3,
-        "slow": 6
+        "slow": 3
       }
     },
     "PoolBestProxy": {
@@ -183,8 +183,8 @@
       "new": 10,
       "alive": 3,
       "pool": {
-        "home": 1,
-        "landing": 0,
+        "home": 0,
+        "landing": 1,
         "dropped": 2,
         "slow": 1
       }
