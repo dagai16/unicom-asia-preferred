@@ -1,39 +1,51 @@
 {
-  "updated": "2026-12-25 19:40 CST",
+  "updated": "2026-12-25 20:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
-      "error": "URLError"
+      "fetched": 19,
+      "new": 17,
+      "alive": 17
     },
     "LZ": {
       "fetched": 7,
-      "new": 7,
-      "alive": 7
+      "new": 6,
+      "alive": 6
     },
     "vvHan": {
-      "error": "URLError"
+      "fetched": 11,
+      "new": 11,
+      "alive": 11
     },
     "WeTest": {
-      "error": "URLError"
+      "fetched": 5,
+      "new": 5,
+      "alive": 5
     },
     "CFYes": {
-      "error": "URLError"
+      "fetched": 5,
+      "new": 5,
+      "alive": 5
     },
     "TC-HK": {
-      "error": "URLError"
+      "fetched": 10,
+      "new": 10,
+      "alive": 9
     },
     "TC-SG": {
-      "error": "URLError"
+      "fetched": 10,
+      "new": 10,
+      "alive": 10
     },
     "TC-JP": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 9,
+      "alive": 9
     },
     "TC-KR": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 9,
+      "alive": 9
     },
     "TC-TW": {
       "fetched": 10,
@@ -42,8 +54,8 @@
     },
     "S5-HK": {
       "fetched": 16,
-      "new": 16,
-      "alive": 14
+      "new": 15,
+      "alive": 13
     },
     "S5-SG": {
       "fetched": 27,
@@ -58,7 +70,7 @@
     "S5-KR": {
       "fetched": 21,
       "new": 21,
-      "alive": 20
+      "alive": 21
     },
     "S5-TW": {
       "fetched": 6,
@@ -136,12 +148,12 @@
     "PoolAPAC": {
       "fetched": 19,
       "new": 17,
-      "alive": 8,
+      "alive": 9,
       "pool": {
         "home": 1,
-        "landing": 4,
+        "landing": 5,
         "dropped": 3,
-        "slow": 5
+        "slow": 3
       }
     },
     "PoolBestProxy": {
@@ -163,7 +175,7 @@
         "home": 0,
         "landing": 1,
         "dropped": 0,
-        "slow": 1
+        "slow": 0
       }
     },
     "PoolCBX": {
