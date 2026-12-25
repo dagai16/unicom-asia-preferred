@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25 22:08 CST",
+  "updated": "2026-12-25 22:38 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -93,9 +93,9 @@
       "alive": 19
     },
     "Gslege-SG": {
-      "fetched": 0,
-      "new": 0,
-      "alive": 0
+      "fetched": 20,
+      "new": 20,
+      "alive": 20
     },
     "Ahang": {
       "fetched": 10,
@@ -137,8 +137,8 @@
     },
     "YuanHK": {
       "fetched": 15,
-      "new": 14,
-      "alive": 14
+      "new": 15,
+      "alive": 15
     },
     "vipmc": {
       "fetched": 10,
@@ -151,9 +151,9 @@
       "alive": 9,
       "pool": {
         "home": 1,
-        "landing": 4,
-        "dropped": 4,
-        "slow": 2
+        "landing": 5,
+        "dropped": 3,
+        "slow": 4
       }
     },
     "PoolBestProxy": {
@@ -175,7 +175,7 @@
         "home": 0,
         "landing": 1,
         "dropped": 0,
-        "slow": 0
+        "slow": 1
       }
     },
     "PoolCBX": {
@@ -186,7 +186,7 @@
         "home": 1,
         "landing": 0,
         "dropped": 2,
-        "slow": 0
+        "slow": 1
       }
     }
   }
