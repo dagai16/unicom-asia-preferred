@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 07:08 CST",
+  "updated": "2026-12-26 07:38 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -55,7 +55,7 @@
     "S5-HK": {
       "fetched": 16,
       "new": 15,
-      "alive": 11
+      "alive": 13
     },
     "S5-SG": {
       "fetched": 27,
@@ -106,14 +106,10 @@
       "error": "HTTPError"
     },
     "Lance": {
-      "fetched": 100,
-      "new": 100,
-      "alive": 100
+      "error": "HTTPError"
     },
     "Joname": {
-      "fetched": 99,
-      "new": 96,
-      "alive": 96
+      "error": "HTTPError"
     },
     "MingYu": {
       "fetched": 10,
@@ -133,7 +129,7 @@
     "SS": {
       "fetched": 12,
       "new": 11,
-      "alive": 11
+      "alive": 10
     },
     "YuanHK": {
       "fetched": 15,
@@ -141,53 +137,27 @@
       "alive": 15
     },
     "vipmc": {
-      "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "error": "HTTPError"
     },
     "PoolAPAC": {
       "fetched": 19,
       "new": 16,
-      "alive": 8,
+      "alive": 7,
       "pool": {
         "home": 1,
-        "landing": 5,
-        "dropped": 2,
-        "slow": 6
+        "landing": 3,
+        "dropped": 3,
+        "slow": 3
       }
     },
     "PoolBestProxy": {
-      "fetched": 5,
-      "new": 5,
-      "alive": 3,
-      "pool": {
-        "home": 0,
-        "landing": 0,
-        "dropped": 3,
-        "slow": 0
-      }
+      "error": "HTTPError"
     },
     "PoolHKTop": {
-      "fetched": 1,
-      "new": 1,
-      "alive": 1,
-      "pool": {
-        "home": 0,
-        "landing": 1,
-        "dropped": 0,
-        "slow": 1
-      }
+      "error": "HTTPError"
     },
     "PoolCBX": {
-      "fetched": 10,
-      "new": 10,
-      "alive": 3,
-      "pool": {
-        "home": 1,
-        "landing": 0,
-        "dropped": 2,
-        "slow": 1
-      }
+      "error": "HTTPError"
     }
   }
 }
