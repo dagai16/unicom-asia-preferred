@@ -69,8 +69,13 @@ SOURCES = [
     ("PoolAPAC", "https://cdn.jsdelivr.net/gh/weduolijia/-CF-IP@main/raw.all", "pool"),
     ("PoolBestProxy", "https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestProxy/bestproxy&country.txt", "pool"),
     ("PoolHKTop", "https://raw.githubusercontent.com/wanwushequ/ProxyIP/main/HK-TOP10.txt", "all", "HK"),
+    # Added 2026-12-25 source recheck: CB-X2-Jun/cf-proxyip-lists updates
+    # twice daily; its HK/TW 443 candidates had zero overlap with the pools
+    # above. Same screening and quality gate as every pool source; the
+    # file lists region as IP:port:CC, normalised in parse() below.
+    ("PoolCBX", "https://raw.githubusercontent.com/CB-X2-Jun/cf-proxyip-lists/main/proxyip.txt", "pool"),
 ]
-POOL_SOURCES = {"PoolAPAC", "PoolBestProxy", "PoolHKTop"}
+POOL_SOURCES = {"PoolAPAC", "PoolBestProxy", "PoolHKTop", "PoolCBX"}
 
 ASIA = ("HK", "JP", "KR", "SG", "TW", "MY", "CN", "香港", "日本", "韩国", "新加坡", "台湾", "马来")
 PROMO_IPS = {"162.159.198.1", "162.159.197.1"}
@@ -110,6 +115,8 @@ def parse(text, rule):
     rows = []
     for raw in text.splitlines():
         line = raw.strip().strip(",")
+        # PoolCBX lists region as IP:port:CC instead of IP:port#CC.
+        line = re.sub(r":([A-Z]{2})$", r"#\1", line)
         m = LINE_RE.match(line)
         if not m:
             continue
