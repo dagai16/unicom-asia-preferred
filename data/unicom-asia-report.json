@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 12:38 CST",
+  "updated": "2026-12-26 13:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -99,8 +99,8 @@
     },
     "Ahang": {
       "fetched": 10,
-      "new": 7,
-      "alive": 7
+      "new": 9,
+      "alive": 9
     },
     "MeiNRT": {
       "error": "HTTPError"
@@ -112,8 +112,8 @@
     },
     "Joname": {
       "fetched": 106,
-      "new": 104,
-      "alive": 104
+      "new": 96,
+      "alive": 96
     },
     "MingYu": {
       "fetched": 10,
@@ -137,8 +137,8 @@
     },
     "YuanHK": {
       "fetched": 15,
-      "new": 15,
-      "alive": 15
+      "new": 14,
+      "alive": 14
     },
     "vipmc": {
       "fetched": 10,
