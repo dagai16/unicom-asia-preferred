@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 18:08 CST",
+  "updated": "2026-12-26 18:38 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -8,9 +8,7 @@
       "alive": 10
     },
     "LZ": {
-      "fetched": 5,
-      "new": 5,
-      "alive": 5
+      "error": "HTTPError"
     },
     "vvHan": {
       "fetched": 12,
@@ -45,7 +43,7 @@
     "TC-KR": {
       "fetched": 10,
       "new": 10,
-      "alive": 10
+      "alive": 9
     },
     "TC-TW": {
       "fetched": 10,
@@ -55,7 +53,7 @@
     "S5-HK": {
       "fetched": 16,
       "new": 15,
-      "alive": 13
+      "alive": 12
     },
     "S5-SG": {
       "fetched": 27,
@@ -106,9 +104,7 @@
       "error": "HTTPError"
     },
     "Lance": {
-      "fetched": 100,
-      "new": 100,
-      "alive": 100
+      "error": "HTTPError"
     },
     "Joname": {
       "fetched": 106,
@@ -116,9 +112,7 @@
       "alive": 96
     },
     "MingYu": {
-      "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "error": "HTTPError"
     },
     "CF-CU": {
       "fetched": 4,
@@ -137,35 +131,25 @@
     },
     "YuanHK": {
       "fetched": 15,
-      "new": 14,
-      "alive": 14
+      "new": 15,
+      "alive": 15
     },
     "vipmc": {
-      "fetched": 10,
-      "new": 0,
-      "alive": 0
+      "error": "HTTPError"
     },
     "PoolAPAC": {
       "fetched": 19,
       "new": 17,
       "alive": 8,
       "pool": {
-        "home": 0,
-        "landing": 5,
+        "home": 1,
+        "landing": 4,
         "dropped": 3,
         "slow": 3
       }
     },
     "PoolBestProxy": {
-      "fetched": 5,
-      "new": 5,
-      "alive": 3,
-      "pool": {
-        "home": 0,
-        "landing": 0,
-        "dropped": 3,
-        "slow": 0
-      }
+      "error": "HTTPError"
     },
     "PoolHKTop": {
       "fetched": 1,
@@ -175,19 +159,11 @@
         "home": 0,
         "landing": 1,
         "dropped": 0,
-        "slow": 1
+        "slow": 0
       }
     },
     "PoolCBX": {
-      "fetched": 10,
-      "new": 10,
-      "alive": 3,
-      "pool": {
-        "home": 0,
-        "landing": 1,
-        "dropped": 2,
-        "slow": 1
-      }
+      "error": "HTTPError"
     }
   }
 }
