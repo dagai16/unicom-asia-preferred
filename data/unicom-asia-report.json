@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 23:08 CST",
+  "updated": "2026-12-26 23:39 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -117,8 +117,8 @@
     },
     "MingYu": {
       "fetched": 10,
-      "new": 0,
-      "alive": 0
+      "new": 10,
+      "alive": 10
     },
     "CF-CU": {
       "fetched": 4,
@@ -153,7 +153,7 @@
         "home": 1,
         "landing": 6,
         "dropped": 2,
-        "slow": 7
+        "slow": 6
       }
     },
     "PoolBestProxy": {
