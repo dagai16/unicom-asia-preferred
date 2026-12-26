@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 19:38 CST",
+  "updated": "2026-12-26 20:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -8,9 +8,7 @@
       "alive": 10
     },
     "LZ": {
-      "fetched": 5,
-      "new": 5,
-      "alive": 5
+      "error": "HTTPError"
     },
     "vvHan": {
       "fetched": 12,
@@ -30,7 +28,7 @@
     "TC-HK": {
       "fetched": 10,
       "new": 10,
-      "alive": 9
+      "alive": 10
     },
     "TC-SG": {
       "fetched": 10,
@@ -98,9 +96,7 @@
       "alive": 20
     },
     "Ahang": {
-      "fetched": 10,
-      "new": 9,
-      "alive": 9
+      "error": "HTTPError"
     },
     "MeiNRT": {
       "error": "HTTPError"
@@ -111,14 +107,10 @@
       "alive": 100
     },
     "Joname": {
-      "fetched": 106,
-      "new": 96,
-      "alive": 96
+      "error": "HTTPError"
     },
     "MingYu": {
-      "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "error": "HTTPError"
     },
     "CF-CU": {
       "fetched": 4,
@@ -153,7 +145,7 @@
         "home": 1,
         "landing": 4,
         "dropped": 3,
-        "slow": 5
+        "slow": 3
       }
     },
     "PoolBestProxy": {
@@ -168,26 +160,10 @@
       }
     },
     "PoolHKTop": {
-      "fetched": 1,
-      "new": 1,
-      "alive": 1,
-      "pool": {
-        "home": 0,
-        "landing": 1,
-        "dropped": 0,
-        "slow": 1
-      }
+      "error": "HTTPError"
     },
     "PoolCBX": {
-      "fetched": 10,
-      "new": 10,
-      "alive": 3,
-      "pool": {
-        "home": 1,
-        "landing": 0,
-        "dropped": 2,
-        "slow": 1
-      }
+      "error": "HTTPError"
     }
   }
 }
