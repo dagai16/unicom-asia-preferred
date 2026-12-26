@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-26 10:08 CST",
+  "updated": "2026-12-26 10:36 CST",
   "total": 60,
   "sources": {
     "Mia": {
       "fetched": 18,
       "new": 16,
-      "alive": 16
+      "alive": 15
     },
     "LZ": {
-      "fetched": 12,
-      "new": 7,
-      "alive": 7
+      "fetched": 10,
+      "new": 5,
+      "alive": 5
     },
     "vvHan": {
       "fetched": 20,
@@ -45,7 +45,7 @@
     "TC-KR": {
       "fetched": 10,
       "new": 9,
-      "alive": 8
+      "alive": 9
     },
     "TC-TW": {
       "fetched": 10,
@@ -93,9 +93,9 @@
       "alive": 0
     },
     "Gslege-SG": {
-      "fetched": 20,
-      "new": 20,
-      "alive": 20
+      "fetched": 0,
+      "new": 0,
+      "alive": 0
     },
     "Ahang": {
       "fetched": 10,
@@ -112,8 +112,8 @@
     },
     "Joname": {
       "fetched": 99,
-      "new": 88,
-      "alive": 88
+      "new": 89,
+      "alive": 89
     },
     "MingYu": {
       "fetched": 10,
@@ -132,13 +132,13 @@
     },
     "SS": {
       "fetched": 12,
-      "new": 11,
-      "alive": 10
+      "new": 12,
+      "alive": 11
     },
     "YuanHK": {
       "fetched": 15,
-      "new": 14,
-      "alive": 14
+      "new": 15,
+      "alive": 15
     },
     "vipmc": {
       "fetched": 10,
