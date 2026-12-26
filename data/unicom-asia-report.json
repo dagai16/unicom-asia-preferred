@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-26 20:38 CST",
+  "updated": "2026-12-26 21:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
-      "fetched": 14,
-      "new": 12,
-      "alive": 10
+      "fetched": 15,
+      "new": 13,
+      "alive": 11
     },
     "LZ": {
       "fetched": 11,
-      "new": 11,
-      "alive": 11
+      "new": 8,
+      "alive": 8
     },
     "vvHan": {
-      "fetched": 12,
-      "new": 12,
-      "alive": 12
+      "fetched": 10,
+      "new": 10,
+      "alive": 10
     },
     "WeTest": {
       "fetched": 5,
@@ -39,8 +39,8 @@
     },
     "TC-JP": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 9,
+      "alive": 9
     },
     "TC-KR": {
       "fetched": 10,
@@ -132,8 +132,8 @@
     },
     "SS": {
       "fetched": 12,
-      "new": 11,
-      "alive": 9
+      "new": 12,
+      "alive": 11
     },
     "YuanHK": {
       "fetched": 15,
@@ -142,8 +142,8 @@
     },
     "vipmc": {
       "fetched": 10,
-      "new": 0,
-      "alive": 0
+      "new": 10,
+      "alive": 10
     },
     "PoolAPAC": {
       "fetched": 19,
