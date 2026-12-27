@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-27 12:39 CST",
+  "updated": "2026-12-27 13:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
       "fetched": 21,
       "new": 19,
-      "alive": 17
+      "alive": 18
     },
     "LZ": {
       "fetched": 5,
@@ -133,7 +133,7 @@
     "SS": {
       "fetched": 19,
       "new": 17,
-      "alive": 15
+      "alive": 16
     },
     "YuanHK": {
       "fetched": 15,
@@ -150,10 +150,10 @@
       "new": 17,
       "alive": 8,
       "pool": {
-        "home": 0,
+        "home": 1,
         "landing": 5,
-        "dropped": 3,
-        "slow": 3
+        "dropped": 2,
+        "slow": 6
       }
     },
     "PoolBestProxy": {
@@ -183,8 +183,8 @@
       "new": 10,
       "alive": 2,
       "pool": {
-        "home": 0,
-        "landing": 1,
+        "home": 1,
+        "landing": 0,
         "dropped": 1,
         "slow": 1
       }
