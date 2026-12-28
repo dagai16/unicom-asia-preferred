@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-28 12:09 CST",
+  "updated": "2026-12-28 12:38 CST",
   "total": 60,
   "sources": {
     "Mia": {
       "fetched": 19,
       "new": 17,
-      "alive": 16
+      "alive": 17
     },
     "LZ": {
       "fetched": 4,
@@ -45,7 +45,7 @@
     "TC-KR": {
       "fetched": 10,
       "new": 10,
-      "alive": 9
+      "alive": 10
     },
     "TC-TW": {
       "fetched": 10,
@@ -113,14 +113,14 @@
       "alive": 100
     },
     "Joname": {
-      "fetched": 99,
-      "new": 96,
-      "alive": 96
+      "fetched": 100,
+      "new": 98,
+      "alive": 98
     },
     "MingYu": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 0,
+      "alive": 0
     },
     "CF-CU": {
       "fetched": 4,
@@ -129,8 +129,8 @@
     },
     "LZJ": {
       "fetched": 47,
-      "new": 44,
-      "alive": 44
+      "new": 45,
+      "alive": 45
     },
     "SS": {
       "fetched": 33,
@@ -149,10 +149,10 @@
     },
     "PoolAPAC": {
       "fetched": 19,
-      "new": 15,
-      "alive": 6,
+      "new": 16,
+      "alive": 5,
       "pool": {
-        "home": 2,
+        "home": 1,
         "landing": 2,
         "dropped": 2,
         "slow": 3
