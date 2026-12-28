@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-29 05:38 CST",
+  "updated": "2026-12-29 06:10 CST",
   "total": 60,
   "sources": {
     "Mia": {
-      "fetched": 18,
-      "new": 16,
-      "alive": 15
+      "fetched": 19,
+      "new": 17,
+      "alive": 16
     },
     "LZ": {
       "fetched": 11,
-      "new": 8,
-      "alive": 8
+      "new": 10,
+      "alive": 10
     },
     "vvHan": {
-      "fetched": 13,
-      "new": 13,
-      "alive": 13
+      "fetched": 27,
+      "new": 27,
+      "alive": 27
     },
     "WeTest": {
       "fetched": 5,
@@ -54,8 +54,8 @@
     },
     "TC2-HK": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 9,
+      "alive": 9
     },
     "S5-HK": {
       "fetched": 16,
@@ -75,7 +75,7 @@
     "S5-KR": {
       "fetched": 21,
       "new": 20,
-      "alive": 19
+      "alive": 18
     },
     "S5-TW": {
       "fetched": 6,
@@ -83,9 +83,9 @@
       "alive": 5
     },
     "UOUIN": {
-      "fetched": 29,
-      "new": 29,
-      "alive": 29
+      "fetched": 36,
+      "new": 35,
+      "alive": 35
     },
     "Gslege": {
       "fetched": 1,
@@ -114,8 +114,8 @@
     },
     "Joname": {
       "fetched": 91,
-      "new": 89,
-      "alive": 89
+      "new": 90,
+      "alive": 90
     },
     "MingYu": {
       "fetched": 10,
@@ -133,7 +133,9 @@
       "alive": 45
     },
     "SS": {
-      "error": "HTTPError"
+      "fetched": 35,
+      "new": 23,
+      "alive": 20
     },
     "YuanHK": {
       "fetched": 15,
@@ -141,17 +143,19 @@
       "alive": 15
     },
     "vipmc": {
-      "error": "HTTPError"
+      "fetched": 10,
+      "new": 10,
+      "alive": 10
     },
     "PoolAPAC": {
       "fetched": 19,
       "new": 17,
-      "alive": 8,
+      "alive": 7,
       "pool": {
-        "home": 2,
-        "landing": 4,
-        "dropped": 2,
-        "slow": 3
+        "home": 0,
+        "landing": 6,
+        "dropped": 1,
+        "slow": 4
       }
     },
     "PoolBestProxy": {
@@ -173,7 +177,7 @@
         "home": 0,
         "landing": 1,
         "dropped": 0,
-        "slow": 0
+        "slow": 1
       }
     },
     "PoolCBX": {
@@ -181,10 +185,10 @@
       "new": 10,
       "alive": 3,
       "pool": {
-        "home": 1,
-        "landing": 0,
+        "home": 0,
+        "landing": 1,
         "dropped": 2,
-        "slow": 0
+        "slow": 1
       }
     }
   }
