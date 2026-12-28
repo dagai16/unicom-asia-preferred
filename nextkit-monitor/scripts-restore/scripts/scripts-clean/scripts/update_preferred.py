@@ -30,6 +30,11 @@ SOURCES = [
     ("TC-JP", "https://bestcf.tools12345.com/tiancheng/jp.txt", "all", "JP"),
     ("TC-KR", "https://bestcf.tools12345.com/tiancheng/kr.txt", "all", "KR"),
     ("TC-TW", "https://bestcf.tools12345.com/tiancheng/tw.txt", "all", "TW"),
+    # Added 2026-12-28 source recheck: Tiancheng's second HK list, fresh
+    # daily (file stamped 12-27 07:35), 10 HK entries with only 2 already
+    # in the published 60. HK is the fastest region on the user's line,
+    # so extra HK candidates earn their slots; same per-source cap.
+    ("TC2-HK", "https://bestcf.tools12345.com/tiancheng2/hk.txt", "all", "HK"),
     ("S5-HK", "https://bestcf.tools12345.com/s5gy/hk.txt", "all", "HK"),
     ("S5-SG", "https://bestcf.tools12345.com/s5gy/sg.txt", "all", "SG"),
     ("S5-JP", "https://bestcf.tools12345.com/s5gy/jp.txt", "all", "JP"),
@@ -44,7 +49,6 @@ SOURCES = [
     ("Gslege-JP", "https://bestcf.pages.dev/gslege/JP.txt", "all", "JP"),
     ("Gslege-SG", "https://bestcf.pages.dev/gslege/SG.txt", "all", "SG"),
     ("Ahang", "https://raw.githubusercontent.com/ahang39/router/refs/heads/main/all.txt", "all"),
-    ("MeiNRT", "https://raw.githubusercontent.com/meishero/cf-bestip/main/best_ip_dianxin.txt", "all", "JP"),
     ("Lance", "https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top100.txt", "all"),
     ("Joname", "https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv4.txt", "all"),
     ("MingYu", "https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv4.txt", "all"),
@@ -367,11 +371,14 @@ def main():
     # Unlabelled per-region nodes (TC-HK/S5-HK etc.) carry no ms/speed,
     # so they used to get only 10 slots and HK was treated the same as
     # SG/JP. On the user's line HK is consistently the fastest region,
-    # so rank HK first and give this group more room.
+    # so rank HK first and give this group more room. Per-source cap 3
+    # (2026-12-28, after adding TC2-HK): at cap 4 the extra HK source
+    # filled all 18 slots with HK and TW dropped to zero; cap 3 keeps
+    # HK/TW mix while spreading HK across more sources.
     region_rank = {"HK": 0, "TW": 1, "KR": 2, "MY": 3, "SG": 4, "JP": 5}
     asia_first = lambda x: (region_rank.get(x[3].split("#", 1)[1].split("-")[0], 6), x[2])
     unknown_noms = capped(sorted([x for x in kept if x[1] == 0 and x[0] == float("inf")],
-                                 key=asia_first), 18, 4)
+                                 key=asia_first), 18, 3)
     chosen = scored + unknown_ms + unknown_noms
     if len(chosen) < 60:  # backfill from whatever the caps held back
         rest = sorted([x for x in kept if x not in chosen],
