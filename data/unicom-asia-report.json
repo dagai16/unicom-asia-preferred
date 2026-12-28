@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28 22:38 CST",
+  "updated": "2026-12-28 23:09 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -129,8 +129,8 @@
     },
     "LZJ": {
       "fetched": 47,
-      "new": 45,
-      "alive": 45
+      "new": 44,
+      "alive": 44
     },
     "SS": {
       "fetched": 33,
