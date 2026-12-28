@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29 00:08 CST",
+  "updated": "2026-12-29 00:38 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -8,9 +8,9 @@
       "alive": 7
     },
     "LZ": {
-      "fetched": 1,
-      "new": 0,
-      "alive": 0
+      "fetched": 2,
+      "new": 1,
+      "alive": 1
     },
     "vvHan": {
       "fetched": 10,
@@ -129,8 +129,8 @@
     },
     "LZJ": {
       "fetched": 47,
-      "new": 44,
-      "alive": 44
+      "new": 45,
+      "alive": 45
     },
     "SS": {
       "fetched": 33,
@@ -150,12 +150,12 @@
     "PoolAPAC": {
       "fetched": 19,
       "new": 17,
-      "alive": 7,
+      "alive": 8,
       "pool": {
-        "home": 2,
+        "home": 1,
         "landing": 4,
-        "dropped": 1,
-        "slow": 6
+        "dropped": 3,
+        "slow": 5
       }
     },
     "PoolBestProxy": {
