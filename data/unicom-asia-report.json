@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-29 11:39 CST",
+  "updated": "2026-12-29 12:09 CST",
   "total": 60,
   "sources": {
     "Mia": {
-      "fetched": 19,
-      "new": 17,
-      "alive": 17
+      "fetched": 18,
+      "new": 16,
+      "alive": 16
     },
     "LZ": {
       "fetched": 3,
-      "new": 3,
-      "alive": 3
+      "new": 2,
+      "alive": 2
     },
     "vvHan": {
-      "fetched": 20,
-      "new": 20,
-      "alive": 20
+      "fetched": 15,
+      "new": 15,
+      "alive": 15
     },
     "WeTest": {
       "fetched": 5,
@@ -40,12 +40,12 @@
     "TC-JP": {
       "fetched": 10,
       "new": 10,
-      "alive": 10
+      "alive": 9
     },
     "TC-KR": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 9,
+      "alive": 9
     },
     "TC-TW": {
       "fetched": 10,
@@ -54,8 +54,8 @@
     },
     "TC2-HK": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 9,
+      "alive": 9
     },
     "S5-HK": {
       "fetched": 16,
@@ -83,9 +83,9 @@
       "alive": 5
     },
     "UOUIN": {
-      "fetched": 30,
-      "new": 30,
-      "alive": 30
+      "fetched": 25,
+      "new": 25,
+      "alive": 25
     },
     "Gslege": {
       "fetched": 10,
@@ -129,13 +129,13 @@
     },
     "LZJ": {
       "fetched": 47,
-      "new": 45,
-      "alive": 45
+      "new": 43,
+      "alive": 43
     },
     "SS": {
       "fetched": 35,
-      "new": 26,
-      "alive": 26
+      "new": 27,
+      "alive": 27
     },
     "YuanHK": {
       "fetched": 15,
@@ -150,12 +150,12 @@
     "PoolAPAC": {
       "fetched": 19,
       "new": 17,
-      "alive": 7,
+      "alive": 8,
       "pool": {
         "home": 2,
-        "landing": 3,
-        "dropped": 2,
-        "slow": 5
+        "landing": 5,
+        "dropped": 1,
+        "slow": 4
       }
     },
     "PoolBestProxy": {
@@ -177,7 +177,7 @@
         "home": 0,
         "landing": 1,
         "dropped": 0,
-        "slow": 1
+        "slow": 0
       }
     },
     "PoolCBX": {
@@ -188,7 +188,7 @@
         "home": 1,
         "landing": 0,
         "dropped": 2,
-        "slow": 1
+        "slow": 0
       }
     }
   }
