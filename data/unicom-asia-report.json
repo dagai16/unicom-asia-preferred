@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30 00:38 CST",
+  "updated": "2026-12-30 01:09 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -55,7 +55,7 @@
     "TC2-HK": {
       "fetched": 10,
       "new": 9,
-      "alive": 9
+      "alive": 8
     },
     "S5-HK": {
       "fetched": 16,
@@ -65,7 +65,7 @@
     "S5-SG": {
       "fetched": 27,
       "new": 27,
-      "alive": 27
+      "alive": 25
     },
     "S5-JP": {
       "fetched": 23,
@@ -129,8 +129,8 @@
     },
     "LZJ": {
       "fetched": 47,
-      "new": 44,
-      "alive": 44
+      "new": 45,
+      "alive": 45
     },
     "SS": {
       "fetched": 35,
@@ -139,8 +139,8 @@
     },
     "YuanHK": {
       "fetched": 15,
-      "new": 14,
-      "alive": 14
+      "new": 15,
+      "alive": 15
     },
     "vipmc": {
       "fetched": 10,
