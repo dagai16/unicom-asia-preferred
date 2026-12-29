@@ -359,7 +359,7 @@ def main():
         # overseas/US-type high-bandwidth streamed much smoother, so no
         # HK/TW bonus in the video group any more (亚太 keeps its bonus:
         # low latency AND labelled bandwidth).
-        bonus = {"HK": 0, "TW": 0, "亚太": 10, "KR": 0, "SG": -4, "JP": -4}.get(region, 0)
+        bonus = {"HK": -20, "TW": 0, "亚太": 10, "KR": 0, "SG": -4, "JP": -4}.get(region, 0)
         return min(speed, 25) * 1.2 - (ms if ms != float("inf") else 300) / 25 + bonus
     # Diversity caps (2026-12-16): without them the final 60 came from only
     # 4 of 25 sources. Cap each source so one tester's evening numbers cannot
@@ -383,14 +383,15 @@ def main():
     # can still backfill). 2026-12-29 evening: user tested overseas/US-type
     # high-bandwidth nodes much smoother, HK/Asia too laggy with many
     # unusable, and asked for more of the overseas kind. So this group
-    # grows 20 -> 32 and the 海外 cap 14 -> 26; per-source cap 8 -> 10 so
+    # HK near-zero (user 2026-12-29 night: HK slow/blocked, pages wont load):
+    # scored 38, 海外 cap 34, HK cap 2 per group, reserve TW/JP/SG first.
     # the strongest-bandwidth sources can actually fill the bigger group.
     # HK/TW are not dropped: a small low-latency reserve for X/Telegram/
     # web/games stays guaranteed in the two groups below (12 + 16).
     scored = capped(sorted([x for x in kept if x[1] >= 8], key=score, reverse=True),
-                    32, 10, region_caps={"海外": 26})
+                    38, 12, region_caps={"海外": 34, "HK": 2})
     unknown_ms = capped(sorted([x for x in kept if x[1] == 0 and x[0] != float("inf")],
-                               key=lambda x: (not x[5], x[0], x[2])), 12, 8)
+                               key=lambda x: (not x[5], x[0], x[2])), 12, 8, region_caps={"HK": 2})
     # Unlabelled per-region nodes (TC-HK/S5-HK etc.) carry no ms/speed.
     # 2026-12-29 evening: HK tested too laggy/many unusable in his client,
     # so this reserve shrinks 24 -> 16 (still HK-first, per-source cap 3,
@@ -398,10 +399,10 @@ def main():
     # (2026-12-28, after adding TC2-HK): at cap 4 the extra HK source
     # filled all 18 slots with HK and TW dropped to zero; cap 3 keeps
     # HK/TW mix while spreading HK across more sources.
-    region_rank = {"HK": 0, "TW": 1, "KR": 2, "MY": 3, "SG": 4, "JP": 5}
+    region_rank = {"TW": 0, "JP": 1, "SG": 2, "KR": 3, "MY": 4, "HK": 9}
     asia_first = lambda x: (region_rank.get(x[3].split("#", 1)[1].split("-")[0], 6), x[2])
     unknown_noms = capped(sorted([x for x in kept if x[1] == 0 and x[0] == float("inf")],
-                                 key=asia_first), 16, 3)
+                                 key=asia_first), 8, 3, region_caps={"HK": 2})
     chosen = scored + unknown_ms + unknown_noms
     if len(chosen) < 60:  # backfill by labelled bandwidth first (overseas
         # included -- user wants more of those), then HK/TW low latency.
@@ -409,7 +410,8 @@ def main():
                       key=lambda x: (-x[1],
                                      region_rank.get(x[3].split("#", 1)[1].split("-")[0], 6),
                                      x[0] if x[0] != float("inf") else 999, x[2]))
-        chosen += rest[:60 - len(chosen)]
+        non_hk = [x for x in rest if x[3].split("#",1)[1].split("-")[0] != "HK"]
+        chosen += (non_hk + rest)[:60 - len(chosen)]
     kept = chosen[:60]
     lines = [line for _, _, _, line, _, _ in kept]
 
