@@ -346,28 +346,44 @@ def main():
     def score(x):
         ms, speed = x[0], x[1]
         region = x[3].split("#", 1)[1].split("-")[0]
-        # User's phone tests (2026-12-18 evening): SG/JP-labelled nodes
-        # repeatedly measured 1000ms+ on Guangdong Unicom despite fast
-        # source labels, while HK nodes measured fastest. Source labels
-        # are measured elsewhere, so penalise SG/JP and favour HK/TW.
-        bonus = {"HK": 6, "TW": 3, "亚太": 3, "KR": 0, "SG": -6, "JP": -6}.get(region, 0)
-        return min(speed, 30) - (ms if ms != float("inf") else 300) / 20 + bonus
+        # Split by use (user, 2026-12-29): latency matters for X/Telegram,
+        # labelled bandwidth matters for video/downloads. So this scored
+        # group is the video/download group: weight bandwidth heaviest and
+        # do NOT penalise 海外 here -- a 150ms/24MBps overseas node can
+        # carry video better than a low-latency node of unknown bandwidth.
+        # HK/TW/亚太 still get a bonus (fast on his Guangdong Unicom line,
+        # 2026-12-18 phone tests); SG/JP keep a small penalty for the same
+        # reason. Low-latency HK/TW for X/Telegram are guaranteed slots
+        # in the unknown_ms / unknown_noms groups below, not here.
+        bonus = {"HK": 6, "TW": 3, "亚太": 10, "KR": 0, "SG": -4, "JP": -4}.get(region, 0)
+        return min(speed, 25) * 1.2 - (ms if ms != float("inf") else 300) / 25 + bonus
     # Diversity caps (2026-12-16): without them the final 60 came from only
     # 4 of 25 sources. Cap each source so one tester's evening numbers cannot
     # flood the list; the client still does the real local ranking.
-    def capped(rows, limit, per_source):
-        out, counts = [], {}
+    def capped(rows, limit, per_source, region_caps=None):
+        out, counts, rcounts = [], {}, {}
         for x in rows:
             if counts.get(x[4], 0) >= per_source:
                 continue
+            region = x[3].split("#", 1)[1].split("-")[0]
+            if region_caps and rcounts.get(region, 0) >= region_caps.get(region, limit):
+                continue
             counts[x[4]] = counts.get(x[4], 0) + 1
+            rcounts[region] = rcounts.get(region, 0) + 1
             out.append(x)
             if len(out) >= limit:
                 break
         return out
-    scored = capped(sorted([x for x in kept if x[1] > 0], key=score, reverse=True), 24, 8)
+    # Video/download group: only labelled >=8MBps nodes earn a scored slot
+    # (a 4MBps label stalls on video however low its latency; those nodes
+    # can still backfill). 海外 capped at 14 of 20: keep the strongest
+    # labelled-bandwidth overseas nodes for video, but stop near-duplicate
+    # overseas entries (25/60 on 2026-12-29, mostly one tester at ~150ms)
+    # from crowding out HK/TW. Per-source cap 8 kept so a 亚太 node from the same source as overseas entries is not blocked.
+    scored = capped(sorted([x for x in kept if x[1] >= 8], key=score, reverse=True),
+                    20, 8, region_caps={"海外": 14})
     unknown_ms = capped(sorted([x for x in kept if x[1] == 0 and x[0] != float("inf")],
-                               key=lambda x: (not x[5], x[0], x[2])), 18, 8)
+                               key=lambda x: (not x[5], x[0], x[2])), 16, 8)
     # Unlabelled per-region nodes (TC-HK/S5-HK etc.) carry no ms/speed,
     # so they used to get only 10 slots and HK was treated the same as
     # SG/JP. On the user's line HK is consistently the fastest region,
@@ -378,11 +394,15 @@ def main():
     region_rank = {"HK": 0, "TW": 1, "KR": 2, "MY": 3, "SG": 4, "JP": 5}
     asia_first = lambda x: (region_rank.get(x[3].split("#", 1)[1].split("-")[0], 6), x[2])
     unknown_noms = capped(sorted([x for x in kept if x[1] == 0 and x[0] == float("inf")],
-                                 key=asia_first), 18, 3)
+                                 key=asia_first), 24, 3)
     chosen = scored + unknown_ms + unknown_noms
-    if len(chosen) < 60:  # backfill from whatever the caps held back
+    if len(chosen) < 60:  # backfill: HK/TW first, then labelled bandwidth,
+        # overseas duplicates last so caps above are not undone here.
         rest = sorted([x for x in kept if x not in chosen],
-                      key=lambda x: (x[0] if x[0] != float("inf") else 999, x[2]))
+                      key=lambda x: (x[3].split("#", 1)[1].split("-")[0] == "海外",
+                                     region_rank.get(x[3].split("#", 1)[1].split("-")[0], 6),
+                                     -x[1],
+                                     x[0] if x[0] != float("inf") else 999, x[2]))
         chosen += rest[:60 - len(chosen)]
     kept = chosen[:60]
     lines = [line for _, _, _, line, _, _ in kept]
