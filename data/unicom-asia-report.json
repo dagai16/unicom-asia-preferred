@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-30 14:41 CST",
+  "updated": "2026-12-30 15:09 CST",
   "total": 60,
   "sources": {
     "Mia": {
-      "fetched": 19,
-      "new": 17,
-      "alive": 17
+      "fetched": 21,
+      "new": 19,
+      "alive": 19
     },
     "LZ": {
       "fetched": 9,
@@ -13,9 +13,9 @@
       "alive": 7
     },
     "vvHan": {
-      "fetched": 13,
-      "new": 13,
-      "alive": 13
+      "fetched": 11,
+      "new": 11,
+      "alive": 11
     },
     "WeTest": {
       "fetched": 5,
@@ -59,8 +59,8 @@
     },
     "S5-HK": {
       "fetched": 16,
-      "new": 15,
-      "alive": 13
+      "new": 16,
+      "alive": 14
     },
     "S5-SG": {
       "fetched": 27,
@@ -79,18 +79,18 @@
     },
     "S5-TW": {
       "fetched": 6,
-      "new": 5,
-      "alive": 5
+      "new": 6,
+      "alive": 6
     },
     "UOUIN": {
-      "fetched": 20,
-      "new": 20,
-      "alive": 20
+      "fetched": 21,
+      "new": 21,
+      "alive": 21
     },
     "Gslege": {
       "fetched": 10,
-      "new": 9,
-      "alive": 9
+      "new": 10,
+      "alive": 10
     },
     "Gslege-JP": {
       "fetched": 19,
@@ -128,9 +128,9 @@
       "alive": 4
     },
     "LZJ": {
-      "fetched": 46,
-      "new": 44,
-      "alive": 44
+      "fetched": 47,
+      "new": 45,
+      "alive": 45
     },
     "SS": {
       "fetched": 29,
@@ -139,13 +139,13 @@
     },
     "YuanHK": {
       "fetched": 15,
-      "new": 15,
-      "alive": 15
+      "new": 14,
+      "alive": 14
     },
     "vipmc": {
       "fetched": 10,
-      "new": 0,
-      "alive": 0
+      "new": 10,
+      "alive": 10
     },
     "PoolAPAC": {
       "fetched": 19,
@@ -155,7 +155,7 @@
         "home": 1,
         "landing": 4,
         "dropped": 2,
-        "slow": 5
+        "slow": 3
       }
     },
     "PoolBestProxy": {
@@ -177,7 +177,7 @@
         "home": 0,
         "landing": 1,
         "dropped": 0,
-        "slow": 1
+        "slow": 0
       }
     },
     "PoolCBX": {
@@ -188,7 +188,7 @@
         "home": 1,
         "landing": 0,
         "dropped": 2,
-        "slow": 1
+        "slow": 0
       }
     }
   }
