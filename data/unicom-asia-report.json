@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30 07:38 CST",
+  "updated": "2026-12-30 08:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -10,7 +10,7 @@
     "LZ": {
       "fetched": 12,
       "new": 11,
-      "alive": 11
+      "alive": 10
     },
     "vvHan": {
       "fetched": 29,
@@ -109,8 +109,8 @@
     },
     "Lance": {
       "fetched": 100,
-      "new": 100,
-      "alive": 100
+      "new": 97,
+      "alive": 97
     },
     "Joname": {
       "fetched": 94,
@@ -129,8 +129,8 @@
     },
     "LZJ": {
       "fetched": 47,
-      "new": 44,
-      "alive": 44
+      "new": 45,
+      "alive": 45
     },
     "SS": {
       "fetched": 29,
