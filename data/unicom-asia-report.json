@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-31 23:38 CST",
+  "updated": "2027-01-01 00:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
-      "fetched": 17,
-      "new": 15,
-      "alive": 15
+      "fetched": 16,
+      "new": 14,
+      "alive": 14
     },
     "LZ": {
       "fetched": 9,
-      "new": 6,
-      "alive": 6
+      "new": 3,
+      "alive": 3
     },
     "vvHan": {
-      "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "fetched": 11,
+      "new": 11,
+      "alive": 11
     },
     "WeTest": {
       "fetched": 5,
@@ -30,7 +30,7 @@
     "TC-HK": {
       "fetched": 10,
       "new": 10,
-      "alive": 10
+      "alive": 9
     },
     "TC-SG": {
       "fetched": 10,
@@ -39,13 +39,13 @@
     },
     "TC-JP": {
       "fetched": 10,
-      "new": 9,
-      "alive": 9
+      "new": 10,
+      "alive": 10
     },
     "TC-KR": {
       "fetched": 10,
-      "new": 9,
-      "alive": 9
+      "new": 10,
+      "alive": 10
     },
     "TC-TW": {
       "fetched": 10,
@@ -69,13 +69,13 @@
     },
     "S5-JP": {
       "fetched": 23,
-      "new": 21,
-      "alive": 16
+      "new": 20,
+      "alive": 15
     },
     "S5-KR": {
       "fetched": 21,
-      "new": 20,
-      "alive": 19
+      "new": 19,
+      "alive": 18
     },
     "S5-TW": {
       "fetched": 6,
@@ -83,9 +83,9 @@
       "alive": 5
     },
     "UOUIN": {
-      "fetched": 21,
-      "new": 21,
-      "alive": 21
+      "fetched": 20,
+      "new": 20,
+      "alive": 20
     },
     "Gslege": {
       "fetched": 2,
@@ -113,7 +113,7 @@
       "alive": 100
     },
     "Joname": {
-      "fetched": 99,
+      "fetched": 98,
       "new": 97,
       "alive": 97
     },
@@ -129,18 +129,18 @@
     },
     "LZJ": {
       "fetched": 52,
-      "new": 50,
-      "alive": 50
+      "new": 49,
+      "alive": 49
     },
     "SS": {
       "fetched": 27,
-      "new": 23,
-      "alive": 23
+      "new": 21,
+      "alive": 21
     },
     "YuanHK": {
       "fetched": 15,
-      "new": 15,
-      "alive": 15
+      "new": 0,
+      "alive": 0
     },
     "vipmc": {
       "fetched": 10,
@@ -149,13 +149,13 @@
     },
     "PoolAPAC": {
       "fetched": 19,
-      "new": 16,
-      "alive": 7,
+      "new": 15,
+      "alive": 6,
       "pool": {
-        "home": 1,
-        "landing": 4,
-        "dropped": 2,
-        "slow": 3
+        "home": 0,
+        "landing": 3,
+        "dropped": 3,
+        "slow": 1
       }
     },
     "PoolBestProxy": {
