@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-31 08:38 CST",
+  "updated": "2026-12-31 09:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
       "fetched": 20,
       "new": 18,
-      "alive": 17
+      "alive": 18
     },
     "LZ": {
       "fetched": 13,
@@ -13,9 +13,9 @@
       "alive": 10
     },
     "vvHan": {
-      "fetched": 22,
-      "new": 22,
-      "alive": 22
+      "fetched": 20,
+      "new": 20,
+      "alive": 20
     },
     "WeTest": {
       "fetched": 5,
@@ -44,8 +44,8 @@
     },
     "TC-KR": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 9,
+      "alive": 9
     },
     "TC-TW": {
       "fetched": 10,
@@ -54,13 +54,13 @@
     },
     "TC2-HK": {
       "fetched": 10,
-      "new": 10,
-      "alive": 10
+      "new": 9,
+      "alive": 9
     },
     "S5-HK": {
       "fetched": 16,
-      "new": 16,
-      "alive": 14
+      "new": 15,
+      "alive": 13
     },
     "S5-SG": {
       "fetched": 27,
@@ -69,8 +69,8 @@
     },
     "S5-JP": {
       "fetched": 23,
-      "new": 22,
-      "alive": 16
+      "new": 23,
+      "alive": 17
     },
     "S5-KR": {
       "fetched": 21,
@@ -83,9 +83,9 @@
       "alive": 5
     },
     "UOUIN": {
-      "fetched": 31,
-      "new": 31,
-      "alive": 31
+      "fetched": 30,
+      "new": 30,
+      "alive": 30
     },
     "Gslege": {
       "fetched": 10,
@@ -129,18 +129,18 @@
     },
     "LZJ": {
       "fetched": 52,
-      "new": 49,
-      "alive": 49
+      "new": 48,
+      "alive": 48
     },
     "SS": {
       "fetched": 27,
-      "new": 20,
-      "alive": 20
+      "new": 19,
+      "alive": 19
     },
     "YuanHK": {
       "fetched": 15,
-      "new": 15,
-      "alive": 15
+      "new": 14,
+      "alive": 14
     },
     "vipmc": {
       "fetched": 10,
@@ -149,13 +149,13 @@
     },
     "PoolAPAC": {
       "fetched": 19,
-      "new": 17,
-      "alive": 8,
+      "new": 15,
+      "alive": 7,
       "pool": {
-        "home": 2,
-        "landing": 3,
+        "home": 0,
+        "landing": 4,
         "dropped": 3,
-        "slow": 5
+        "slow": 2
       }
     },
     "PoolBestProxy": {
@@ -182,7 +182,7 @@
         "home": 1,
         "landing": 0,
         "dropped": 2,
-        "slow": 1
+        "slow": 0
       }
     }
   }
