@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-31 11:08 CST",
+  "updated": "2026-12-31 11:38 CST",
   "total": 60,
   "sources": {
     "Mia": {
       "fetched": 20,
       "new": 18,
-      "alive": 18
+      "alive": 17
     },
     "LZ": {
-      "fetched": 6,
+      "fetched": 5,
       "new": 5,
       "alive": 5
     },
@@ -69,8 +69,8 @@
     },
     "S5-JP": {
       "fetched": 23,
-      "new": 23,
-      "alive": 17
+      "new": 21,
+      "alive": 15
     },
     "S5-KR": {
       "fetched": 21,
