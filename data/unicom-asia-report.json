@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01 22:08 CST",
+  "updated": "2027-01-01 22:39 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -8,9 +8,9 @@
       "alive": 14
     },
     "LZ": {
-      "fetched": 6,
-      "new": 5,
-      "alive": 5
+      "fetched": 7,
+      "new": 7,
+      "alive": 7
     },
     "vvHan": {
       "fetched": 10,
@@ -45,7 +45,7 @@
     "TC-KR": {
       "fetched": 9,
       "new": 9,
-      "alive": 8
+      "alive": 7
     },
     "TC-TW": {
       "fetched": 10,
