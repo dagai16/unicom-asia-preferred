@@ -1,21 +1,21 @@
 {
-  "updated": "2027-01-02 05:39 CST",
+  "updated": "2027-01-02 06:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
-      "fetched": 18,
-      "new": 16,
-      "alive": 16
+      "fetched": 20,
+      "new": 18,
+      "alive": 18
     },
     "LZ": {
       "fetched": 10,
-      "new": 6,
-      "alive": 6
+      "new": 5,
+      "alive": 5
     },
     "vvHan": {
-      "fetched": 15,
-      "new": 15,
-      "alive": 15
+      "fetched": 23,
+      "new": 23,
+      "alive": 23
     },
     "WeTest": {
       "fetched": 5,
@@ -55,12 +55,12 @@
     "TC2-HK": {
       "fetched": 10,
       "new": 10,
-      "alive": 10
+      "alive": 9
     },
     "S5-HK": {
       "fetched": 16,
-      "new": 14,
-      "alive": 10
+      "new": 15,
+      "alive": 11
     },
     "S5-SG": {
       "fetched": 27,
@@ -83,14 +83,14 @@
       "alive": 5
     },
     "UOUIN": {
-      "fetched": 24,
-      "new": 24,
-      "alive": 24
+      "fetched": 33,
+      "new": 30,
+      "alive": 30
     },
     "Gslege": {
-      "fetched": 1,
-      "new": 1,
-      "alive": 1
+      "fetched": 10,
+      "new": 10,
+      "alive": 10
     },
     "Gslege-JP": {
       "fetched": 19,
@@ -114,8 +114,8 @@
     },
     "Joname": {
       "fetched": 97,
-      "new": 95,
-      "alive": 95
+      "new": 96,
+      "alive": 96
     },
     "MingYu": {
       "fetched": 10,
@@ -135,7 +135,7 @@
     "SS": {
       "fetched": 14,
       "new": 10,
-      "alive": 9
+      "alive": 10
     },
     "YuanHK": {
       "fetched": 15,
@@ -150,12 +150,12 @@
     "PoolAPAC": {
       "fetched": 19,
       "new": 16,
-      "alive": 6,
+      "alive": 7,
       "pool": {
-        "home": 0,
+        "home": 1,
         "landing": 4,
         "dropped": 2,
-        "slow": 2
+        "slow": 5
       }
     },
     "PoolBestProxy": {
@@ -179,8 +179,8 @@
       "new": 10,
       "alive": 3,
       "pool": {
-        "home": 0,
-        "landing": 1,
+        "home": 1,
+        "landing": 0,
         "dropped": 2,
         "slow": 1
       }
