@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02 13:38 CST",
+  "updated": "2027-01-02 14:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -30,7 +30,7 @@
     "TC-HK": {
       "fetched": 10,
       "new": 9,
-      "alive": 9
+      "alive": 8
     },
     "TC-SG": {
       "fetched": 10,
@@ -153,9 +153,9 @@
       "alive": 7,
       "pool": {
         "home": 1,
-        "landing": 4,
-        "dropped": 2,
-        "slow": 5
+        "landing": 5,
+        "dropped": 1,
+        "slow": 2
       }
     },
     "PoolBestProxy": {
@@ -182,7 +182,7 @@
         "home": 1,
         "landing": 0,
         "dropped": 2,
-        "slow": 1
+        "slow": 0
       }
     }
   }
