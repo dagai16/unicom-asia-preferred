@@ -1,11 +1,11 @@
 {
-  "updated": "2027-01-02 09:08 CST",
+  "updated": "2027-01-02 09:32 CST",
   "total": 60,
   "sources": {
     "Mia": {
       "fetched": 17,
       "new": 15,
-      "alive": 15
+      "alive": 14
     },
     "LZ": {
       "fetched": 3,
@@ -60,7 +60,7 @@
     "S5-HK": {
       "fetched": 16,
       "new": 16,
-      "alive": 11
+      "alive": 12
     },
     "S5-SG": {
       "fetched": 27,
