@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02 10:37 CST",
+  "updated": "2027-01-02 11:08 CST",
   "total": 60,
   "sources": {
     "Mia": {
@@ -109,8 +109,8 @@
     },
     "Lance": {
       "fetched": 100,
-      "new": 98,
-      "alive": 98
+      "new": 100,
+      "alive": 100
     },
     "Joname": {
       "fetched": 97,
@@ -150,11 +150,11 @@
     "PoolAPAC": {
       "fetched": 19,
       "new": 17,
-      "alive": 6,
+      "alive": 7,
       "pool": {
         "home": 1,
         "landing": 4,
-        "dropped": 1,
+        "dropped": 2,
         "slow": 5
       }
     },
